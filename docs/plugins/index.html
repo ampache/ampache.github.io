@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Ampache Plugins | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/docs/plugins/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ampache Plugins | Ampache"><meta data-rh="true" name="description" content="Ampache Plugins"><meta data-rh="true" property="og:description" content="Ampache Plugins"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/docs/plugins/"><link data-rh="true" rel="alternate" href="https://ampache.org/docs/plugins/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/docs/plugins/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Plugins","item":"https://ampache.org/docs/plugins/"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.19c52ff3.js" defer="defer"></script>
-<script src="/assets/js/main.2fd57bf4.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.99935130.js" defer="defer"></script>
+<script src="/assets/js/main.fc015b94.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -84,6 +84,7 @@ Installing a plugin makes its preferences appear; each user then enables and con
 <p>Version: 000003</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="lyric-plugins">Lyric Plugins<a href="#lyric-plugins" class="hash-link" aria-label="Direct link to Lyric Plugins" title="Direct link to Lyric Plugins" translate="no">​</a></h2>
 <p>Search for external lyrics using the <code>get_lyrics</code> method.</p>
+<p>On the web, someone who can edit a song sees every plugin&#x27;s result on the song&#x27;s lyrics page and picks the one to keep. Nothing is stored until they do. The API&#x27;s <code>get_lyrics</code> and Subsonic clients still store the first result, marked as coming from a plugin, so the same song is not searched for again. The Web Player&#x27;s lyrics panel never searches the plugins. See <a class="" href="/docs/help/troubleshooting/ampache8-for-admins#lyrics-where-they-come-from">Lyrics: where they come from</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="chartlyrics">ChartLyrics<a href="#chartlyrics" class="hash-link" aria-label="Direct link to ChartLyrics" title="Direct link to ChartLyrics" translate="no">​</a></h3>
 <p>Description: Get lyrics from ChartLyrics.</p>
 <p>Version: 000001</p>
