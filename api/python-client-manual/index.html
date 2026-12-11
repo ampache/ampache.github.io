@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-api/python-client-manual" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Python Client Manual | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/python-client-manual"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Python Client Manual | Ampache"><meta data-rh="true" name="description" content="Every function in the python3-ampache client"><meta data-rh="true" property="og:description" content="Every function in the python3-ampache client"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/python-client-manual"><link data-rh="true" rel="alternate" href="https://ampache.org/api/python-client-manual" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/python-client-manual" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"},{"@type":"ListItem","position":2,"name":"Python Client","item":"https://ampache.org/api/python-client"},{"@type":"ListItem","position":3,"name":"Python Client Manual","item":"https://ampache.org/api/python-client-manual"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
+<script src="/assets/js/runtime~main.a3ce9ff4.js" defer="defer"></script>
+<script src="/assets/js/main.5aad8f69.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo/ampache-logo.png" alt="Ampache Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo/ampache-logo.png" alt="Ampache Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Ampache</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a class="navbar__item navbar__link" href="/demo">Demo</a><a class="navbar__item navbar__link" href="/donate">Donate</a><a class="navbar__item navbar__link" href="/docker">Docker</a><a class="navbar__item navbar__link" href="/download">Download</a><a class="navbar__item navbar__link" href="/docs">Wiki</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/api">API</a><a class="navbar__item navbar__link navbar-links" href="/links">Links</a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--active" href="/api/"><span class="categoryLinkLabel_W154">API</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-standards"><span class="linkLabel_WmDU">Standards</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rest/"><span class="linkLabel_WmDU">REST API</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-xml-methods"><span class="linkLabel_WmDU">API XML Methods</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-json-methods"><span class="linkLabel_WmDU">API JSON Methods</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a href="https://ampache.org/rest/swagger/" target="_blank" rel="noopener noreferrer" class="menu__link menuExternalLink_NmtK" tabindex="0"><span class="linkLabel_WmDU">Swagger API Spec</span><svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-errors"><span class="linkLabel_WmDU">Errors</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-examples"><span class="linkLabel_WmDU">API Examples</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/api/python-client"><span class="categoryLinkLabel_W154">Python Client</span></a><button aria-label="Collapse sidebar category &#x27;Python Client&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/api/python-client-manual"><span class="linkLabel_WmDU">Python Client Manual</span></a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-changelog"><span class="linkLabel_WmDU">API Changelog</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/configuration/acl"><span class="linkLabel_WmDU">Access Control Lists</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-media-methods"><span class="linkLabel_WmDU">Media Methods</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-browse"><span class="categoryLinkLabel_W154">Browse Methods</span></a><button aria-label="Expand sidebar category &#x27;Browse Methods&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-advanced-search"><span class="categoryLinkLabel_W154">Advanced Search</span></a><button aria-label="Expand sidebar category &#x27;Advanced Search&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/subsonic"><span class="linkLabel_WmDU">Subsonic API</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 sidebar-section-item"><div class="sidebar-section">Older versions</div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-6/"><span class="categoryLinkLabel_W154">API6</span></a><button aria-label="Expand sidebar category &#x27;API6&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-5/"><span class="categoryLinkLabel_W154">API5</span></a><button aria-label="Expand sidebar category &#x27;API5&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-4/"><span class="categoryLinkLabel_W154">API4</span></a><button aria-label="Expand sidebar category &#x27;API4&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-3/"><span class="categoryLinkLabel_W154">API3</span></a><button aria-label="Expand sidebar category &#x27;API3&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/api/"><span>API</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/api/python-client"><span>Python Client</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Python Client Manual</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Python Client Manual</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ampache-class-api-object">Ampache class API (object)<a href="#ampache-class-api-object" class="hash-link" aria-label="Direct link to Ampache class API (object)" title="Direct link to Ampache class API (object)" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="variables">Variables<a href="#variables" class="hash-link" aria-label="Direct link to Variables" title="Direct link to Variables" translate="no">​</a></h2>
+<ul>
+<li class="">AMPACHE_API (&#x27;xml&#x27;|&#x27;json&#x27;) default: &#x27;xml&#x27;</li>
+<li class="">AMPACHE_DEBUG (bool) default: False</li>
+<li class="">AMPACHE_URL (string)</li>
+<li class="">AMPACHE_SESSION (string)</li>
+<li class="">AMPACHE_USER (string)</li>
+<li class="">AMPACHE_KEY (string)</li>
+<li class="">DOCS_PATH = (string) default: &quot;docs/&quot;</li>
+<li class="">CONFIG_FILE = (string) default: &quot;ampache.json&quot;</li>
+<li class="">CONFIG_PATH = (string)</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="helper-functions">HELPER FUNCTIONS<a href="#helper-functions" class="hash-link" aria-label="Direct link to HELPER FUNCTIONS" title="Direct link to HELPER FUNCTIONS" translate="no">​</a></h2>
+<p>Functions that are used by the library to manipulate data, connect to Ampache or general processing</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_format">set_format<a href="#set_format" class="hash-link" aria-label="Direct link to set_format" title="Direct link to set_format" translate="no">​</a></h3>
+<p>set_format(myformat: str)</p>
+<p>Allow forcing a default format</p>
+<ul>
+<li class="">myformat = (string) &#x27;xml&#x27;|&#x27;json&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_debug">set_debug<a href="#set_debug" class="hash-link" aria-label="Direct link to set_debug" title="Direct link to set_debug" translate="no">​</a></h3>
+<p>set_debug(mybool: bool)</p>
+<p>This function can be used to enable/disable debugging messages</p>
+<ul>
+<li class="">bool = (boolean) Enable/disable debug messages</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_debug_path">set_debug_path<a href="#set_debug_path" class="hash-link" aria-label="Direct link to set_debug_path" title="Direct link to set_debug_path" translate="no">​</a></h3>
+<p>set_debug_path(path_string: str)</p>
+<p>This function can be used to set the output folder for docs</p>
+<ul>
+<li class="">path_string = (string) folder path</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_user">set_user<a href="#set_user" class="hash-link" aria-label="Direct link to set_user" title="Direct link to set_user" translate="no">​</a></h3>
+<p>set_user(myuser: str)</p>
+<p>Set the user string for connection</p>
+<ul>
+<li class="">myuser (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_key">set_key<a href="#set_key" class="hash-link" aria-label="Direct link to set_key" title="Direct link to set_key" translate="no">​</a></h3>
+<p>set_key(mykey: str)</p>
+<p>Set AMPACHE_KEY (api key or password)</p>
+<ul>
+<li class="">mykey (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_url">set_url<a href="#set_url" class="hash-link" aria-label="Direct link to set_url" title="Direct link to set_url" translate="no">​</a></h3>
+<p>set_url(myurl: str)</p>
+<p>Set the ampache url</p>
+<ul>
+<li class="">myurl (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_config_path">set_config_path<a href="#set_config_path" class="hash-link" aria-label="Direct link to set_config_path" title="Direct link to set_config_path" translate="no">​</a></h3>
+<p>set_config_path(path: str):</p>
+<p>Set the folder which contains your config to a folder instead of the working directory</p>
+<ul>
+<li class="">path = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_config">get_config<a href="#get_config" class="hash-link" aria-label="Direct link to get_config" title="Direct link to get_config" translate="no">​</a></h3>
+<p>get_config():</p>
+<p>Read the config and set values from the json config file</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="save_config">save_config<a href="#save_config" class="hash-link" aria-label="Direct link to save_config" title="Direct link to save_config" translate="no">​</a></h3>
+<p>save_config():</p>
+<p>Save config to a json file for use later</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="test_result">test_result<a href="#test_result" class="hash-link" aria-label="Direct link to test_result" title="Direct link to test_result" translate="no">​</a></h3>
+<p>test_result(result, title)</p>
+<p>This function can be used to enable/disable debugging messages</p>
+<ul>
+<li class="">bool = (boolean) Enable/disable debug messages</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="return_data">return_data<a href="#return_data" class="hash-link" aria-label="Direct link to return_data" title="Direct link to return_data" translate="no">​</a></h3>
+<p>return_data(data)</p>
+<p>Return json or xml data based on api format</p>
+<ul>
+<li class="">data (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_id_list">get_id_list<a href="#get_id_list" class="hash-link" aria-label="Direct link to get_id_list" title="Direct link to get_id_list" translate="no">​</a></h3>
+<p>get_id_list(data, attribute: str)</p>
+<p>Return a list of id&#x27;s from the data you&#x27;ve got from the api</p>
+<ul>
+<li class="">data      = (mixed) XML or JSON from the API</li>
+<li class="">attribute = (string) attribute you are searching for</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_object_list">get_object_list<a href="#get_object_list" class="hash-link" aria-label="Direct link to get_object_list" title="Direct link to get_object_list" translate="no">​</a></h3>
+<p>get_object_list(data, field: str, data_format: str = &#x27;xml&#x27;) @staticmethod</p>
+<p>return a list of objects from the data matching your field stirng</p>
+<ul>
+<li class="">data        = (mixed) XML or JSON from the API</li>
+<li class="">field       = (string) field you are searching for</li>
+<li class="">data_format = (string) &#x27;xml&#x27;,&#x27;json&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="write_xml">write_xml<a href="#write_xml" class="hash-link" aria-label="Direct link to write_xml" title="Direct link to write_xml" translate="no">​</a></h3>
+<p>write_xml(xmlstr, filename: str) @staticmethod</p>
+<p>This function can be used to write your xml responses to a file.</p>
+<ul>
+<li class="">xmlstr   = (xml) xml to write to file</li>
+<li class="">filename = (string) path and filename (e.g. &#x27;./ampache.xml&#x27;)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_message">get_message<a href="#get_message" class="hash-link" aria-label="Direct link to get_message" title="Direct link to get_message" translate="no">​</a></h3>
+<p>get_message(data) @staticmethod</p>
+<p>Return the string message text from the api response</p>
+<ul>
+<li class="">data = (mixed) XML or JSON from the API</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="write_json">write_json<a href="#write_json" class="hash-link" aria-label="Direct link to write_json" title="Direct link to write_json" translate="no">​</a></h3>
+<p>write_json(json_data: str, filename: str) @staticmethod</p>
+<p>This function can be used to write your json responses to a file.</p>
+<ul>
+<li class="">json_data = (json) json to write to file</li>
+<li class="">filename  = (string) path and filename (e.g. &#x27;./ampache.json&#x27;)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="encrypt_password">encrypt_password<a href="#encrypt_password" class="hash-link" aria-label="Direct link to encrypt_password" title="Direct link to encrypt_password" translate="no">​</a></h3>
+<p>encrypt_password(password: str, current_time: int) @staticmethod</p>
+<p>This function can be used to encrypt your password into the accepted format.</p>
+<ul>
+<li class="">password = (string) unencrypted password string</li>
+<li class="">time     = (integer) linux time</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="encrypt_string">encrypt_string<a href="#encrypt_string" class="hash-link" aria-label="Direct link to encrypt_string" title="Direct link to encrypt_string" translate="no">​</a></h3>
+<p>encrypt_string(api_key: str, username: str) @staticmethod</p>
+<p>This function can be used to encrypt your apikey into the accepted format.</p>
+<ul>
+<li class="">api_key = (string) unencrypted apikey</li>
+<li class="">user    = (string) username</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fetch_url">fetch_url<a href="#fetch_url" class="hash-link" aria-label="Direct link to fetch_url" title="Direct link to fetch_url" translate="no">​</a></h3>
+<p>fetch_url(full_url: str, api_format: str, method: str)</p>
+<p>This function is used to fetch the string results using urllib</p>
+<ul>
+<li class="">full_url   = (string) url to fetch</li>
+<li class="">api_format = (string) &#x27;xml&#x27;|&#x27;json&#x27;</li>
+<li class="">method     = (string)</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-functions">API FUNCTIONS<a href="#api-functions" class="hash-link" aria-label="Direct link to API FUNCTIONS" title="Direct link to API FUNCTIONS" translate="no">​</a></h2>
+<p>All the Ampache functions from the API</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="handshake">handshake<a href="#handshake" class="hash-link" aria-label="Direct link to handshake" title="Direct link to handshake" translate="no">​</a></h3>
+<p>handshake(ampache_url: str, ampache_api: str, ampache_user: str = False, timestamp: int = 0, version: str = &#x27;5.0.0&#x27;)</p>
+<p>This is the function that handles verifying a new handshake
+Takes a timestamp, auth key, and username.</p>
+<ul>
+<li class="">ampache_url = (string) Full Ampache URL e.g. &#x27;<a href="https://music.com.au" target="_blank" rel="noopener noreferrer" class="">https://music.com.au</a>&#x27;</li>
+<li class="">ampache_api = (string) encrypted apikey OR password if using password auth</li>
+<li class="">user        = (string) username //optional</li>
+<li class="">timestamp   = (integer) UNIXTIME() //optional</li>
+<li class="">version     = (string) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ping">ping<a href="#ping" class="hash-link" aria-label="Direct link to ping" title="Direct link to ping" translate="no">​</a></h3>
+<p>ping(ampache_url: str, ampache_api: str = False, version: str = &#x27;5.0.0&#x27;)</p>
+<p>This can be called without being authenticated, it is useful for determining if what the status
+of the server is, and what version it is running/compatible with</p>
+<ul>
+<li class="">ampache_url = (string) Full Ampache URL e.g. &#x27;<a href="https://music.com.au" target="_blank" rel="noopener noreferrer" class="">https://music.com.au</a>&#x27;</li>
+<li class="">ampache_api = (string) encrypted apikey //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="register">register<a href="#register" class="hash-link" aria-label="Direct link to register" title="Direct link to register" translate="no">​</a></h3>
+<p>register(username, fullname, password, email)</p>
+<p>Register a new user.
+Requires the username, password and email.</p>
+<ul>
+<li class="">username = (string)</li>
+<li class="">fullname = (string) //optional</li>
+<li class="">password = (string) hash(&#x27;sha256&#x27;, $password))</li>
+<li class="">email    = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="lost_password">lost_password<a href="#lost_password" class="hash-link" aria-label="Direct link to lost_password" title="Direct link to lost_password" translate="no">​</a></h3>
+<p>lost_password()</p>
+<p>Allows a non-admin user to reset their password without web access to the main site.
+It requires a reset token hash using your username and email</p>
+<ul>
+<li class="">auth = (string) (
+$username;
+$key = hash(&#x27;sha256&#x27;, &#x27;email&#x27;);
+auth = hash(&#x27;sha256&#x27;, $username . $key);
+)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="goodbye">goodbye<a href="#goodbye" class="hash-link" aria-label="Direct link to goodbye" title="Direct link to goodbye" translate="no">​</a></h3>
+<p>goodbye()</p>
+<p>Destroy session for ampache_api auth key.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="url_to_song">url_to_song<a href="#url_to_song" class="hash-link" aria-label="Direct link to url_to_song" title="Direct link to url_to_song" translate="no">​</a></h3>
+<p>url_to_song(url)</p>
+<p>This takes a url and returns the song object in question</p>
+<ul>
+<li class="">url = (string) Full Ampache URL from server, translates back into a song XML</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_similar">get_similar<a href="#get_similar" class="hash-link" aria-label="Direct link to get_similar" title="Direct link to get_similar" translate="no">​</a></h3>
+<p>get_similar(object_type, filter_id: int, offset=0, limit=0)</p>
+<p>Return similar artist id&#x27;s or similar song ids compared to the input filter</p>
+<ul>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;album&#x27;|&#x27;artist&#x27;|&#x27;playlist&#x27;</li>
+<li class="">filter_id   = (integer) $artist_id or song_id</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="list">list<a href="#list" class="hash-link" aria-label="Direct link to list" title="Direct link to list" translate="no">​</a></h3>
+<p>list(object_type, filter_str: str = False,  exact: int = False, add: int = False, update: int = False, offset=0, limit=0):</p>
+<p>This takes a named array of objects and returning <code>id</code>, <code>name</code>, <code>prefix</code> and <code>basename</code></p>
+<ul>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;album&#x27;|&#x27;artist&#x27;|&#x27;album_artist&#x27;|&#x27;playlist&#x27;</li>
+<li class="">filter_str  = (string) search the name of the object_type //optional</li>
+<li class="">exact       = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">add         = (integer) UNIXTIME() //optional</li>
+<li class="">update      = (integer) UNIXTIME() //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="browse">browse<a href="#browse" class="hash-link" aria-label="Direct link to browse" title="Direct link to browse" translate="no">​</a></h3>
+<p>browse(filter_str: str = False, object_type: str = False, catalog: int = False, add: int = False, update: int = False, offset=0, limit=0):</p>
+<p>Return children of a parent object in a folder traversal/browse style
+If you don&#x27;t send any parameters you&#x27;ll get a catalog list (the &#x27;root&#x27; path)</p>
+<ul>
+<li class="">filter_str  = (string) object_id //optional</li>
+<li class="">object_type = (string) &#x27;root&#x27;, &#x27;catalog&#x27;, &#x27;artist&#x27;, &#x27;album&#x27;, &#x27;podcast&#x27; // optional</li>
+<li class="">catalog = (integer) catalog ID you are browsing</li>
+<li class="">add     = Api::set_filter(date) //optional</li>
+<li class="">update  = Api::set_filter(date) //optional</li>
+<li class="">offset  = (integer) //optional</li>
+<li class="">limit   = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_indexes">get_indexes<a href="#get_indexes" class="hash-link" aria-label="Direct link to get_indexes" title="Direct link to get_indexes" translate="no">​</a></h3>
+<p>get_indexes(object_type, filter_str: str = False, exact: int = False, add: int = False, update: int = False, include=False, offset=0, limit=0)</p>
+<p>This takes a collection of inputs and returns ID + name for the object type</p>
+<ul>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;album&#x27;|&#x27;artist&#x27;|&#x27;album_artist&#x27;|&#x27;playlist&#x27;</li>
+<li class="">filter_str  = (string) search the name of the object_type //optional</li>
+<li class="">exact       = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">add         = (integer) UNIXTIME() //optional</li>
+<li class="">update      = (integer) UNIXTIME() //optional</li>
+<li class="">include     = (integer) 0,1 include songs if available for that object //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="index">index<a href="#index" class="hash-link" aria-label="Direct link to index" title="Direct link to index" translate="no">​</a></h3>
+<p>index(object_type, filter_str: str = False, exact=False, add=False, update=False, include=False, offset=0, limit=0, hide_search=False, sort=False, cond=False)</p>
+<p>This takes a collection of inputs and return ID&#x27;s for the object type
+Add &#x27;include&#x27; to include child objects</p>
+<ul>
+<li class="">object_type = (string) &#x27;catalog&#x27;, &#x27;song&#x27;, &#x27;album&#x27;, &#x27;artist&#x27;, &#x27;album_artist&#x27;, &#x27;song_artist&#x27;, &#x27;playlist&#x27;, &#x27;podcast&#x27;, &#x27;podcast_episode&#x27;, &#x27;share&#x27;, &#x27;video&#x27;, &#x27;live_stream&#x27; (&#x27;album_disk&#x27; is API8 and higher)</li>
+<li class="">filter_str  = (string) search the name of the object_type //optional</li>
+<li class="">exact       = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">add         = (integer) UNIXTIME() //optional</li>
+<li class="">update      = (integer) UNIXTIME() //optional</li>
+<li class="">include     = (integer) 0,1 include songs if available for that object //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+<li class="">hide_search = (integer) 0,1, if true do not include searches/smartlists in the result //optional</li>
+<li class="">cond        = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort        = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="folders">folders<a href="#folders" class="hash-link" aria-label="Direct link to folders" title="Direct link to folders" translate="no">​</a></h3>
+<p>folders(filter_str=&#x27;/&#x27;, exact=False, add=False, update=False, offset=0, limit=0, sort=False, cond=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Return children of a parent object in a folder traversal style</p>
+<ul>
+<li class="">filter_str = (string) Path name filter (Default: &#x27;/&#x27;, the root folder) //optional</li>
+<li class="">exact      = (boolean) 0,1, if true filter is exact rather than fuzzy (default: 1) //optional</li>
+<li class="">add        = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;add&#x27; date newer than the specified date //optional</li>
+<li class="">update     = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;update&#x27; time newer than the specified date //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+<li class="">cond       = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort       = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="folder">folder<a href="#folder" class="hash-link" aria-label="Direct link to folder" title="Direct link to folder" translate="no">​</a></h3>
+<p>folder(filter_id=-1, add=False, update=False, offset=0, limit=0, sort=False, cond=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Return children of a parent folder object by ID</p>
+<p>There is no separate &#x27;folder&#x27; action in API8; &#x27;folders&#x27; takes either a folder id or a path name in filter, so this is a convenience wrapper that sends the id.</p>
+<ul>
+<li class="">filter_id = (integer) UID of the folder object (Default: -1, the root folder) //optional</li>
+<li class="">add       = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;add&#x27; date newer than the specified date //optional</li>
+<li class="">update    = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;update&#x27; time newer than the specified date //optional</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+<li class="">cond      = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort      = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="artists">artists<a href="#artists" class="hash-link" aria-label="Direct link to artists" title="Direct link to artists" translate="no">​</a></h3>
+<p>artists(filter_str: str = False, add: int = False, update: int = False, offset=0, limit=0, include=False)</p>
+<p>This takes a collection of inputs and returns artist objects.</p>
+<ul>
+<li class="">filter_str   = (string) search the name of an artist //optional</li>
+<li class="">add          = (integer) UNIXTIME() //optional</li>
+<li class="">update       = (integer) UNIXTIME() //optional</li>
+<li class="">offset       = (integer) //optional</li>
+<li class="">limit        = (integer) //optional</li>
+<li class="">include      = (string) &#x27;albums&#x27;, &#x27;songs&#x27; //optional</li>
+<li class="">album_artist = (boolean) 0,1 if true filter for album artists only //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="artist">artist<a href="#artist" class="hash-link" aria-label="Direct link to artist" title="Direct link to artist" translate="no">​</a></h3>
+<p>artist(filter_id: int, include=False)</p>
+<p>This returns a single artist based on the UID of said artist</p>
+<ul>
+<li class="">filter_id = (integer) $artist_id</li>
+<li class="">include   = (string) &#x27;albums&#x27;, &#x27;songs&#x27; //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="artist_albums">artist_albums<a href="#artist_albums" class="hash-link" aria-label="Direct link to artist_albums" title="Direct link to artist_albums" translate="no">​</a></h3>
+<p>artist_albums(filter_id: int, offset=0, limit=0)</p>
+<p>This returns the albums of an artist</p>
+<ul>
+<li class="">filter_id = (integer) $artist_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="artist_songs">artist_songs<a href="#artist_songs" class="hash-link" aria-label="Direct link to artist_songs" title="Direct link to artist_songs" translate="no">​</a></h3>
+<p>artist_songs(filter_id: int, offset=0, limit=0)</p>
+<p>This returns the songs of the specified artist</p>
+<ul>
+<li class="">filter_id = (integer) $artist_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="albums">albums<a href="#albums" class="hash-link" aria-label="Direct link to albums" title="Direct link to albums" translate="no">​</a></h3>
+<p>albums(filter_str: str = False, exact=False, add: int = False, update: int = False, offset=0, limit=0, include=False)</p>
+<p>This returns albums based on the provided search filters</p>
+<ul>
+<li class="">filter_str = (string) search the name of an album //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">add        = (integer) UNIXTIME() //optional</li>
+<li class="">update     = (integer) UNIXTIME() //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+<li class="">include    = (string) &#x27;songs&#x27; //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="album">album<a href="#album" class="hash-link" aria-label="Direct link to album" title="Direct link to album" translate="no">​</a></h3>
+<p>album(filter_id: int, include=False)</p>
+<p>This returns a single album based on the UID provided</p>
+<ul>
+<li class="">filter_id = (integer) $album_id</li>
+<li class="">include   = (string) &#x27;songs&#x27; //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="album_songs">album_songs<a href="#album_songs" class="hash-link" aria-label="Direct link to album_songs" title="Direct link to album_songs" translate="no">​</a></h3>
+<p>album_songs(filter_id: int, offset=0, limit=0)</p>
+<p>This returns the songs of a specified album</p>
+<ul>
+<li class="">filter_id = (integer) $album_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="album_disks">album_disks<a href="#album_disks" class="hash-link" aria-label="Direct link to album_disks" title="Direct link to album_disks" translate="no">​</a></h3>
+<p>album_disks(filter_id: int, include=False, offset=0, limit=0, sort=False, cond=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>This returns the album_disks of a specified album</p>
+<ul>
+<li class="">filter_id = (integer) $album_id</li>
+<li class="">include   = (string) &#x27;songs&#x27; //optional</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+<li class="">cond      = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort      = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="album_disk">album_disk<a href="#album_disk" class="hash-link" aria-label="Direct link to album_disk" title="Direct link to album_disk" translate="no">​</a></h3>
+<p>album_disk(filter_id: int, include=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>This returns a single album_disk based on the UID provided</p>
+<ul>
+<li class="">filter_id = (integer) $album_disk_id</li>
+<li class="">include   = (string) &#x27;songs&#x27; //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="album_disk_songs">album_disk_songs<a href="#album_disk_songs" class="hash-link" aria-label="Direct link to album_disk_songs" title="Direct link to album_disk_songs" translate="no">​</a></h3>
+<p>album_disk_songs(filter_id: int, offset=0, limit=0, sort=False, cond=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>This returns the songs of a specified album_disk</p>
+<ul>
+<li class="">filter_id = (integer) $album_disk_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+<li class="">cond      = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort      = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="genres">genres<a href="#genres" class="hash-link" aria-label="Direct link to genres" title="Direct link to genres" translate="no">​</a></h3>
+<p>genres(filter_str: str = False, exact: int = False, offset=0, limit=0)</p>
+<p>This returns the genres (Tags) based on the specified filter</p>
+<ul>
+<li class="">filter_str = (string) search the name of a genre //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="genre">genre<a href="#genre" class="hash-link" aria-label="Direct link to genre" title="Direct link to genre" translate="no">​</a></h3>
+<p>genre(filter_id: int)</p>
+<p>This returns a single genre based on UID</p>
+<ul>
+<li class="">filter_id = (integer) $genre_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="genre_artists">genre_artists<a href="#genre_artists" class="hash-link" aria-label="Direct link to genre_artists" title="Direct link to genre_artists" translate="no">​</a></h3>
+<p>genre_artists(filter_id: int, offset=0, limit=0)</p>
+<p>This returns the artists associated with the genre in question as defined by the UID</p>
+<ul>
+<li class="">filter_id = (integer) $genre_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="genre_albums">genre_albums<a href="#genre_albums" class="hash-link" aria-label="Direct link to genre_albums" title="Direct link to genre_albums" translate="no">​</a></h3>
+<p>genre_albums(filter_id: int, offset=0, limit=0)</p>
+<p>This returns the albums associated with the genre in question</p>
+<ul>
+<li class="">filter_id = (integer) $genre_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="genre_songs">genre_songs<a href="#genre_songs" class="hash-link" aria-label="Direct link to genre_songs" title="Direct link to genre_songs" translate="no">​</a></h3>
+<p>genre_songs(filter_id: int, offset=0, limit=0)</p>
+<p>returns the songs for this genre</p>
+<ul>
+<li class="">filter_id = (integer) $genre_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="songs">songs<a href="#songs" class="hash-link" aria-label="Direct link to songs" title="Direct link to songs" translate="no">​</a></h3>
+<p>songs(filter_str: str = False, exact: int = False, add: int = False, update: int = False, offset=0, limit=0)</p>
+<p>Returns songs based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a song //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">add        = (integer) UNIXTIME() //optional</li>
+<li class="">update     = (integer) UNIXTIME() //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="song">song<a href="#song" class="hash-link" aria-label="Direct link to song" title="Direct link to song" translate="no">​</a></h3>
+<p>song(filter_id: int)</p>
+<p>returns a single song</p>
+<ul>
+<li class="">filter_id = (integer) $song_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="song_delete">song_delete<a href="#song_delete" class="hash-link" aria-label="Direct link to song_delete" title="Direct link to song_delete" translate="no">​</a></h3>
+<p>song_delete(filter_id: int)</p>
+<p>Delete an existing song.</p>
+<ul>
+<li class="">filter_id   = (string) UID of song to delete</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="song_tags">song_tags<a href="#song_tags" class="hash-link" aria-label="Direct link to song_tags" title="Direct link to song_tags" translate="no">​</a></h3>
+<p>song_tags(filter_id: int)</p>
+<p>MINIMUM_API_VERSION=7.5.0</p>
+<p>Get the full song file tags using VaInfo
+This is used to get tags for remote catalogs to allow maximum data to be returned</p>
+<ul>
+<li class="">filter_id = (string) UID of song to fetch</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sonic_match">sonic_match<a href="#sonic_match" class="hash-link" aria-label="Direct link to sonic_match" title="Direct link to sonic_match" translate="no">​</a></h3>
+<p>sonic_match(filter_id: int, offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Songs that sound like the given song, most similar first.</p>
+<p>Each entry carries the full song plus &#x27;similarity&#x27;, a 0.0-1.0 score where 1.0 is the same recording; a backend that gives no comparable score reports -1. This shares the OpenSubsonic sonicMatch scale.</p>
+<p>NOTE similarity comes from analysing the audio, so this needs a sonic analysis plugin (e.g. AudioMuse) enabled for the user. With no plugin enabled the request is refused (error 4703) rather than answered with an empty list</p>
+<ul>
+<li class="">filter_id = (integer) UID of Song</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlists">playlists<a href="#playlists" class="hash-link" aria-label="Direct link to playlists" title="Direct link to playlists" translate="no">​</a></h3>
+<p>playlists(filter_str: str = False, exact: int = False, offset=0, limit=0)</p>
+<p>This returns playlists based on the specified filter</p>
+<ul>
+<li class="">filter_str = (string) search the name of a playlist //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist">playlist<a href="#playlist" class="hash-link" aria-label="Direct link to playlist" title="Direct link to playlist" translate="no">​</a></h3>
+<p>playlist(filter_id: int)</p>
+<p>This returns a single playlist</p>
+<ul>
+<li class="">filter_id = (integer) $playlist_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_songs">playlist_songs<a href="#playlist_songs" class="hash-link" aria-label="Direct link to playlist_songs" title="Direct link to playlist_songs" translate="no">​</a></h3>
+<p>playlist_songs(filter_id: int, offset=0, limit=0)</p>
+<p>This returns the songs for a playlist</p>
+<ul>
+<li class="">filter_id = (integer) $playlist_id</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_create">playlist_create<a href="#playlist_create" class="hash-link" aria-label="Direct link to playlist_create" title="Direct link to playlist_create" translate="no">​</a></h3>
+<p>playlist_create(name, object_type)</p>
+<p>This create a new playlist and return it</p>
+<ul>
+<li class="">name        = (string)</li>
+<li class="">object_type = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_edit">playlist_edit<a href="#playlist_edit" class="hash-link" aria-label="Direct link to playlist_edit" title="Direct link to playlist_edit" translate="no">​</a></h3>
+<p>playlist_edit(filter_id: int, name=False, object_type=False)</p>
+<p>This modifies name and type of a playlist</p>
+<ul>
+<li class="">filter_id   = (integer)</li>
+<li class="">name        = (string) playlist name //optional</li>
+<li class="">object_type = (string) &#x27;public&#x27;|&#x27;private&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_delete">playlist_delete<a href="#playlist_delete" class="hash-link" aria-label="Direct link to playlist_delete" title="Direct link to playlist_delete" translate="no">​</a></h3>
+<p>playlist_delete(filter_id: int)</p>
+<p>This deletes a playlist</p>
+<ul>
+<li class="">filter_id = (integer) $playlist_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_add_song">playlist_add_song<a href="#playlist_add_song" class="hash-link" aria-label="Direct link to playlist_add_song" title="Direct link to playlist_add_song" translate="no">​</a></h3>
+<p>playlist_add_song(filter_id: int, song_id, check=False)</p>
+<p>This adds a song to a playlist.
+Added duplicate checks in 400003</p>
+<ul>
+<li class="">filter_id = (integer) $playlist_id</li>
+<li class="">song_id   = (integer) $song_id</li>
+<li class="">check     = (boolean|integer) (True,False | 0|1) Check for duplicates //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_remove_song">playlist_remove_song<a href="#playlist_remove_song" class="hash-link" aria-label="Direct link to playlist_remove_song" title="Direct link to playlist_remove_song" translate="no">​</a></h3>
+<p>playlist_remove_song(filter_id: int, song_id=False, track=False)</p>
+<p>This removes a song from a playlist. Previous versions required &#x27;track&#x27; instead of &#x27;song&#x27;.</p>
+<ul>
+<li class="">filter_id = (integer) $playlist_id</li>
+<li class="">song_id   = (integer) $song_id //optional</li>
+<li class="">track     = (integer) $playlist_track number //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_add">playlist_add<a href="#playlist_add" class="hash-link" aria-label="Direct link to playlist_add" title="Direct link to playlist_add" translate="no">​</a></h3>
+<p>playlist_add(filter_id: int, object_id: int, object_type: str)</p>
+<p>MINIMUM_API_VERSION=6.3.0</p>
+<p>This adds an object to a playlist, allowing different song parent types</p>
+<ul>
+<li class="">filter_id   = (integer) UID of playlist</li>
+<li class="">object_id   = (integer) $object_id</li>
+<li class="">object_type = (string) &#x27;song&#x27;, &#x27;album&#x27;, &#x27;artist&#x27;, &#x27;playlist&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_remove">playlist_remove<a href="#playlist_remove" class="hash-link" aria-label="Direct link to playlist_remove" title="Direct link to playlist_remove" translate="no">​</a></h3>
+<p>playlist_remove(filter_id: int, object_id=False, object_type=&#x27;song&#x27;, track=False, clear=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Removes an object from a playlist by object id and type, or by track number.
+This replaces playlist_remove_song and is type aware.</p>
+<ul>
+<li class="">filter_id   = (integer) $playlist_id</li>
+<li class="">object_id   = (integer) $object_id //optional</li>
+<li class="">object_type = (string) &#x27;song&#x27;, &#x27;podcast_episode&#x27;, &#x27;video&#x27;, DEFAULT &#x27;song&#x27; //optional</li>
+<li class="">track       = (integer) $playlist_track number //optional</li>
+<li class="">clear       = (integer) 0,1, if true remove all items from the playlist //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_hash">playlist_hash<a href="#playlist_hash" class="hash-link" aria-label="Direct link to playlist_hash" title="Direct link to playlist_hash" translate="no">​</a></h3>
+<p>playlist_hash(filter_id: int)</p>
+<p>MINIMUM_API_VERSION=6.6.0</p>
+<p>This returns the md5 hash for the songs in a playlist</p>
+<ul>
+<li class="">filter_id = (string) UID of playlist</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_generate">playlist_generate<a href="#playlist_generate" class="hash-link" aria-label="Direct link to playlist_generate" title="Direct link to playlist_generate" translate="no">​</a></h3>
+<p>playlist_generate(mode=&#x27;random&#x27;, filter_str: str = False, album_id=False, artist_id=False, flagged=False, list_format=&#x27;song&#x27;, offset=0, limit=0)</p>
+<p>Get a list of song XML, indexes or id&#x27;s based on some simple search criteria</p>
+<p>&#x27;recent&#x27; will search for tracks played after &#x27;Popular Threshold&#x27; days</p>
+<p>&#x27;forgotten&#x27; will search for tracks played before &#x27;Popular Threshold&#x27; days</p>
+<p>&#x27;unplayed&#x27; added in 400002 for searching unplayed tracks</p>
+<ul>
+<li class="">mode        = (string) &#x27;recent&#x27;, &#x27;forgotten&#x27;, &#x27;unplayed&#x27;, &#x27;random&#x27; (default = &#x27;random&#x27;) //optional</li>
+<li class="">filter_str  = (string) string LIKE matched to song title //optional</li>
+<li class="">album_id    = (integer) $album_id //optional</li>
+<li class="">artist_id   = (integer) $artist_id //optional</li>
+<li class="">flagged     = (integer) get flagged songs only 0, 1 (default=0) //optional</li>
+<li class="">list_format = (string) &#x27;song&#x27;, &#x27;index&#x27;,&#x27;id&#x27; (default = &#x27;song&#x27;) //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="smartlists">smartlists<a href="#smartlists" class="hash-link" aria-label="Direct link to smartlists" title="Direct link to smartlists" translate="no">​</a></h3>
+<p>smartlists(filter_str=False, exact=False, offset=0, limit=0, include=False, sort=False, cond=False, add=False, update=False)</p>
+<p>This returns smartlists based on the specified filter</p>
+<ul>
+<li class="">filter_str = (string) search the name of a smartlist //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+<li class="">include    = (integer) 0,1, if true include the objects in the smartlist //optional</li>
+<li class="">cond       = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort       = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+<li class="">add        = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;add&#x27; date newer than the specified date //optional</li>
+<li class="">update     = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;update&#x27; time newer than the specified date //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="smartlist">smartlist<a href="#smartlist" class="hash-link" aria-label="Direct link to smartlist" title="Direct link to smartlist" translate="no">​</a></h3>
+<p>smartlist(filter_id: int)</p>
+<p>This returns a single smartlist</p>
+<ul>
+<li class="">filter_id = (integer) $smartlist_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="smartlist_songs">smartlist_songs<a href="#smartlist_songs" class="hash-link" aria-label="Direct link to smartlist_songs" title="Direct link to smartlist_songs" translate="no">​</a></h3>
+<p>smartlist_songs(filter_id: int, random=False, offset=0, limit=0)</p>
+<p>This returns the songs for a smartlist</p>
+<ul>
+<li class="">filter_id = (integer) $smartlist_id</li>
+<li class="">random    = (integer) 0,1, if true get random songs using limit //optional</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="smartlist_delete">smartlist_delete<a href="#smartlist_delete" class="hash-link" aria-label="Direct link to smartlist_delete" title="Direct link to smartlist_delete" translate="no">​</a></h3>
+<p>smartlist_delete(filter_id: int)</p>
+<p>This deletes a smartlist</p>
+<ul>
+<li class="">filter_id = (integer) $smartlist_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="smartlist_create">smartlist_create<a href="#smartlist_create" class="hash-link" aria-label="Direct link to smartlist_create" title="Direct link to smartlist_create" translate="no">​</a></h3>
+<p>smartlist_create(name: str, rules: dict, playlist_type=&#x27;private&#x27;, operator=&#x27;and&#x27;, random=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Save song search rules as a smartlist and return it. The rules are the same as advanced_search.</p>
+<p>A name you already use, or any invalid rule, is an error and nothing is saved.</p>
+<ul>
+<li class="">name          = (string) smartlist name</li>
+<li class="">rules         = (dict) rule_1, rule_1_operator, rule_1_input, rule_2... (and rule_N_group, group_N_operator)</li>
+<li class="">playlist_type = (string) &#x27;private&#x27;, &#x27;public&#x27; //optional</li>
+<li class="">operator      = (string) &#x27;and&#x27;, &#x27;or&#x27; //optional</li>
+<li class="">random        = (integer) 0, 1 //optional</li>
+<li class="">limit         = (integer) maximum number of songs, 0 for all //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="smartlist_edit">smartlist_edit<a href="#smartlist_edit" class="hash-link" aria-label="Direct link to smartlist_edit" title="Direct link to smartlist_edit" translate="no">​</a></h3>
+<p>smartlist_edit(filter_id, name=False, playlist_type=False, operator=False, random=None, limit=None, rules=None)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Change a smartlist and return it. Sending any rule replaces every rule, so send the whole set.</p>
+<ul>
+<li class="">filter_id     = (string) $smartlist_id, with or without the smart_ prefix</li>
+<li class="">name          = (string) //optional</li>
+<li class="">playlist_type = (string) &#x27;private&#x27;, &#x27;public&#x27; //optional</li>
+<li class="">operator      = (string) &#x27;and&#x27;, &#x27;or&#x27; //optional</li>
+<li class="">random        = (integer) 0, 1 //optional</li>
+<li class="">limit         = (integer) maximum number of songs, 0 for all //optional</li>
+<li class="">rules         = (dict) rule_1, rule_1_operator, rule_1_input... //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_playlists">user_playlists<a href="#user_playlists" class="hash-link" aria-label="Direct link to user_playlists" title="Direct link to user_playlists" translate="no">​</a></h3>
+<p>user_playlists(filter_str=False, exact=False, offset=0, limit=0, sort=False, cond=False, include=False, add=False, update=False)</p>
+<p>MINIMUM_API_VERSION=6.3.0</p>
+<p>This returns playlists based on the specified filter (Does not include searches / smartlists)</p>
+<ul>
+<li class="">filter_str = (string) search the name of a playlist //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+<li class="">cond       = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort       = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+<li class="">include    = (integer) 0,1, if true include playlist contents //optional</li>
+<li class="">add        = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;add&#x27; date newer than the specified date //optional</li>
+<li class="">update     = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;update&#x27; time newer than the specified date //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_smartlists">user_smartlists<a href="#user_smartlists" class="hash-link" aria-label="Direct link to user_smartlists" title="Direct link to user_smartlists" translate="no">​</a></h3>
+<p>user_smartlists(filter_str=False, exact=False, offset=0, limit=0, sort=False, cond=False, include=False, add=False, update=False)</p>
+<p>MINIMUM_API_VERSION=6.3.0</p>
+<p>This returns smartlists (searches) based on the specified filter (Does not include playlists)</p>
+<ul>
+<li class="">filter_str = (string) search the name of a smartlist //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+<li class="">cond       = (string) Filter the browse using &#x27;;&#x27; separated comma string pairs (e.g. &#x27;filter1,value1;filter2,value2&#x27;) //optional</li>
+<li class="">sort       = (string) sort name / comma separated key pair. Default &#x27;ASC&#x27; (e.g. &#x27;name,ASC&#x27; and &#x27;name&#x27; are the same) //optional</li>
+<li class="">include    = (integer) 0,1, if true include playlist contents //optional</li>
+<li class="">add        = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;add&#x27; date newer than the specified date //optional</li>
+<li class="">update     = (string) ISO 8601 Date Format (2020-09-16) find objects with an &#x27;update&#x27; time newer than the specified date //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folders">playlist_folders<a href="#playlist_folders" class="hash-link" aria-label="Direct link to playlist_folders" title="Direct link to playlist_folders" translate="no">​</a></h3>
+<p>playlist_folders(offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>A playlist folder files your playlists, smartlists and collections into a tree.</p>
+<p>This returns the whole tree as a flat list; rebuild the hierarchy from each folder&#x27;s &#x27;parent&#x27;. The root is not a stored folder so it never appears here.</p>
+<ul>
+<li class="">offset = (integer) //optional</li>
+<li class="">limit  = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder">playlist_folder<a href="#playlist_folder" class="hash-link" aria-label="Direct link to playlist_folder" title="Direct link to playlist_folder" translate="no">​</a></h3>
+<p>playlist_folder(filter_str)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>One folder&#x27;s metadata, without its contents.</p>
+<p>NOTE a folder that isn&#x27;t yours reports &#x27;not found&#x27; rather than &#x27;access denied&#x27;, so a tree can&#x27;t be probed from outside</p>
+<ul>
+<li class="">filter_str = (string) UID of the folder, or a name path (e.g. &#x27;/Rock/Live&#x27;)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder_items">playlist_folder_items<a href="#playlist_folder_items" class="hash-link" aria-label="Direct link to playlist_folder_items" title="Direct link to playlist_folder_items" translate="no">​</a></h3>
+<p>playlist_folder_items(filter_str=&#x27;/&#x27;, offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>The playlists, smartlists and collections filed in one folder.</p>
+<p>NOTE the root is not a stored folder. It holds every list you can see that hasn&#x27;t been filed elsewhere, so a list appears there without anything ever having been written for it</p>
+<ul>
+<li class="">filter_str = (string) UID of the folder, or a name path; 0 or &#x27;/&#x27; for the root (Default: &#x27;/&#x27;) //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder_create">playlist_folder_create<a href="#playlist_folder_create" class="hash-link" aria-label="Direct link to playlist_folder_create" title="Direct link to playlist_folder_create" translate="no">​</a></h3>
+<p>playlist_folder_create(folder_name, parent=None, sort_order=None)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Create a folder in your tree.</p>
+<ul>
+<li class="">folder_name = (string) folder name; may not contain a &#x27;/&#x27; and must be unique among its siblings</li>
+<li class="">parent      = (string) parent folder as a UID or a name path (Default: the root) //optional</li>
+<li class="">sort_order  = (integer) position among its siblings (Default: appended) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder_edit">playlist_folder_edit<a href="#playlist_folder_edit" class="hash-link" aria-label="Direct link to playlist_folder_edit" title="Direct link to playlist_folder_edit" translate="no">​</a></h3>
+<p>playlist_folder_edit(filter_str, folder_name=False, parent=None, sort_order=None)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Change a folder&#x27;s name, parent or position. Anything you don&#x27;t send is left as it is, so send at least one of folder_name, parent or sort_order.</p>
+<p>NOTE a rename onto a name a sibling already holds, or a move into the folder&#x27;s own subtree, is refused</p>
+<ul>
+<li class="">filter_str  = (string) UID of the folder, or a name path (e.g. &#x27;/Rock/Live&#x27;)</li>
+<li class="">folder_name = (string) new folder name //optional</li>
+<li class="">parent      = (string) new parent as a UID or a name path, or 0 for the root //optional</li>
+<li class="">sort_order  = (integer) new position among its siblings //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder_delete">playlist_folder_delete<a href="#playlist_folder_delete" class="hash-link" aria-label="Direct link to playlist_folder_delete" title="Direct link to playlist_folder_delete" translate="no">​</a></h3>
+<p>playlist_folder_delete(filter_str)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Delete a folder. It must hold neither a child folder nor a filed list.</p>
+<p>NOTE the lists themselves are never touched, so emptying a folder means moving its contents out first</p>
+<ul>
+<li class="">filter_str = (string) UID of the folder, or a name path (e.g. &#x27;/Rock/Live&#x27;)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder_add">playlist_folder_add<a href="#playlist_folder_add" class="hash-link" aria-label="Direct link to playlist_folder_add" title="Direct link to playlist_folder_add" translate="no">​</a></h3>
+<p>playlist_folder_add(object_id: int, object_type: str, filter_str=&#x27;/&#x27;, sort_order=None)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>File a playlist, smartlist or collection into a folder.</p>
+<p>NOTE a list already filed is moved rather than duplicated; it is in exactly one of your folders at a time</p>
+<ul>
+<li class="">object_id   = (integer) UID of the list to file</li>
+<li class="">object_type = (string) &#x27;playlist&#x27;|&#x27;smartlist&#x27;|&#x27;collection&#x27;</li>
+<li class="">filter_str  = (string) UID of the folder, or a name path; 0 or &#x27;/&#x27; returns the list to the root (Default: &#x27;/&#x27;) //optional</li>
+<li class="">sort_order  = (integer) position among its siblings (Default: appended) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="playlist_folder_remove">playlist_folder_remove<a href="#playlist_folder_remove" class="hash-link" aria-label="Direct link to playlist_folder_remove" title="Direct link to playlist_folder_remove" translate="no">​</a></h3>
+<p>playlist_folder_remove(object_id: int, object_type: str)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Take a list out of its folder.</p>
+<p>NOTE the list itself is untouched and reappears at the root, because an unfiled list has no placement row at all</p>
+<ul>
+<li class="">object_id   = (integer) UID of the list</li>
+<li class="">object_type = (string) &#x27;playlist&#x27;|&#x27;smartlist&#x27;|&#x27;collection&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collections">collections<a href="#collections" class="hash-link" aria-label="Direct link to collections" title="Direct link to collections" translate="no">​</a></h3>
+<p>collections(object_type=False, offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>A collection is a hand-curated list of objects of any type; the static counterpart to a search and the non-media counterpart to a playlist.</p>
+<p>This returns every collection you own, plus every public collection on the server.</p>
+<ul>
+<li class="">object_type = (string) only return collections pinned to this object_type //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection">collection<a href="#collection" class="hash-link" aria-label="Direct link to collection" title="Direct link to collection" translate="no">​</a></h3>
+<p>collection(filter_id: int)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Return a collection by UID, without its contents.</p>
+<p>A collection you can&#x27;t see reports &#x27;not found&#x27; rather than &#x27;access denied&#x27;</p>
+<ul>
+<li class="">filter_id = (integer) UID of Collection</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection_items">collection_items<a href="#collection_items" class="hash-link" aria-label="Direct link to collection_items" title="Direct link to collection_items" translate="no">​</a></h3>
+<p>collection_items(filter_id: int, offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>A collection&#x27;s members, in curated order.</p>
+<p>The members come back as one flat list under &#x27;contents&#x27; and each entry carries its &#x27;track&#x27; (the 1-based position), its &#x27;track_id&#x27; (the membership row) and its &#x27;object_type&#x27;, with that type&#x27;s own object nested under a property of the same name.</p>
+<p>NOTE offset and limit page the list without changing the order. The &#x27;items&#x27; count on the collection stays the total member count, so it isn&#x27;t reduced by paging</p>
+<ul>
+<li class="">filter_id = (integer) UID of Collection</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection_create">collection_create<a href="#collection_create" class="hash-link" aria-label="Direct link to collection_create" title="Direct link to collection_create" translate="no">​</a></h3>
+<p>collection_create(collection_name, collection_type=False, object_type=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Create a new, empty collection.</p>
+<p>Leave object_type out for a mixed collection, or set it to pin the collection to a single type so collection_add refuses anything else.</p>
+<ul>
+<li class="">collection_name = (string) Collection name</li>
+<li class="">collection_type = (string) &#x27;public&#x27;|&#x27;private&#x27; (Default: &#x27;private&#x27;) //optional</li>
+<li class="">object_type     = (string) pin the collection to a single object_type //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection_edit">collection_edit<a href="#collection_edit" class="hash-link" aria-label="Direct link to collection_edit" title="Direct link to collection_edit" translate="no">​</a></h3>
+<p>collection_edit(filter_id: int, collection_name=False, collection_type=False, object_type=None, collaborate=False, items=False, tracks=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Change a collection&#x27;s name, visibility, pinned type, collaborators or member order.</p>
+<p>Only the values you send are changed. Send an empty string as object_type to un-pin a collection back to mixed; pinning is refused while the collection still holds a different type.</p>
+<p>items and tracks reorder the members the same way playlist_edit does; the two lists are paired in order and each pair puts one member at one position. Because a collection is heterogeneous each entry in items carries its type as &#x27;object_type<!-- -->:object_id<!-- -->&#x27; (e.g. &#x27;album:21,song:60,album:44&#x27; with tracks &#x27;1,2,3&#x27;)</p>
+<ul>
+<li class="">filter_id       = (integer) UID of Collection</li>
+<li class="">collection_name = (string) Collection name //optional</li>
+<li class="">collection_type = (string) &#x27;public&#x27;|&#x27;private&#x27; //optional</li>
+<li class="">object_type     = (string) pinned object_type, or an empty string to un-pin //optional</li>
+<li class="">collaborate     = (string) comma-separated user id&#x27;s allowed to curate the contents //optional</li>
+<li class="">items           = (string) comma-separated &#x27;object_type<!-- -->:object_id<!-- -->&#x27; pairs //optional</li>
+<li class="">tracks          = (string) comma-separated positions matched to &#x27;items&#x27; in order //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection_delete">collection_delete<a href="#collection_delete" class="hash-link" aria-label="Direct link to collection_delete" title="Direct link to collection_delete" translate="no">​</a></h3>
+<p>collection_delete(filter_id: int)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Delete a collection and its membership rows. The objects it referenced are untouched.</p>
+<p>ACCESS REQUIRED: collection owner or admin. A collaborator may curate the contents but not destroy the list</p>
+<ul>
+<li class="">filter_id = (integer) UID of Collection</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection_add">collection_add<a href="#collection_add" class="hash-link" aria-label="Direct link to collection_add" title="Direct link to collection_add" translate="no">​</a></h3>
+<p>collection_add(filter_id: int, object_id, object_type: str)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Add one object to the end of a collection, so an add never disturbs the order of what is already there.</p>
+<p>NOTE duplicates are governed by the user&#x27;s &#x27;unique_playlist&#x27; preference, which is off by default, so a collection may hold the same object twice. With it on a repeat is refused with an error</p>
+<ul>
+<li class="">filter_id   = (integer) UID of Collection</li>
+<li class="">object_id   = (integer) UID of the object to add</li>
+<li class="">object_type = (string) type of the object to add</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collection_remove">collection_remove<a href="#collection_remove" class="hash-link" aria-label="Direct link to collection_remove" title="Direct link to collection_remove" translate="no">​</a></h3>
+<p>collection_remove(filter_id: int, object_id=False, object_type=False, track=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Remove members from a collection. The objects themselves are untouched and removing something that was never a member is not an error.</p>
+<p>Name either a position or an object:</p>
+<ul>
+<li class="">track removes exactly the one member holding that position</li>
+<li class="">object_id with object_type removes every member pointing at that object</li>
+</ul>
+<p>track takes precedence. Without it, both object_id and object_type are required.
+The remaining positions close up, so anything you read before the call is stale.</p>
+<ul>
+<li class="">filter_id   = (integer) UID of Collection</li>
+<li class="">object_id   = (integer) UID of the object to remove //optional</li>
+<li class="">object_type = (string) type of the object to remove //optional</li>
+<li class="">track       = (integer) position of the member to remove //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="play_queues">play_queues<a href="#play_queues" class="hash-link" aria-label="Direct link to play_queues" title="Direct link to play_queues" translate="no">​</a></h3>
+<p>play_queues(offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>The play queues the user has saved, newest first, without their contents</p>
+<ul>
+<li class="">offset = (integer) //optional</li>
+<li class="">limit  = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="play_queue">play_queue<a href="#play_queue" class="hash-link" aria-label="Direct link to play_queue" title="Direct link to play_queue" translate="no">​</a></h3>
+<p>play_queue(filter_str=False)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>One saved queue in play order, with the item (current_track, 1-based) and the
+second (current_time) to resume from</p>
+<ul>
+<li class="">filter_str = (string) name of the queue, the most recently saved queue when omitted //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="play_queue_save">play_queue_save<a href="#play_queue_save" class="hash-link" aria-label="Direct link to play_queue_save" title="Direct link to play_queue_save" translate="no">​</a></h3>
+<p>play_queue_save(items, object_type=&#x27;song&#x27;, client=False, name=None, current=None, position=None)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Save the queue a client is playing so it can be restored later, by any client.
+Saving again with the same client replaces that queue and an empty items list clears it.</p>
+<p>NOTE a queue keeps its name unless name is sent
+NOTE a mixed queue is written as object_type<!-- -->:object_id<!-- --> pairs, e.g. [&#x27;song:12&#x27;, &#x27;video:3&#x27;]</p>
+<ul>
+<li class="">items       = (string|list) comma-separated object ids, or a list of ids</li>
+<li class="">object_type = (string) type of ids written without one: song, podcast_episode, video, live_stream //optional, default song</li>
+<li class="">client      = (string) name of the queue, normally the client //optional, default &#x27;Ampache&#x27;</li>
+<li class="">name        = (string) display name of the queue //optional</li>
+<li class="">current     = (integer) 1-based position of the item being played //optional</li>
+<li class="">position    = (integer) seconds played of the current item, 65535 at most //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="play_queue_edit">play_queue_edit<a href="#play_queue_edit" class="hash-link" aria-label="Direct link to play_queue_edit" title="Direct link to play_queue_edit" translate="no">​</a></h3>
+<p>play_queue_edit(filter_str, name=None, current=None, position=None)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Rename a saved queue, or change the item and the second it resumes from.
+An empty name removes the name</p>
+<ul>
+<li class="">filter_str = (string) name of the queue</li>
+<li class="">name       = (string) display name of the queue //optional</li>
+<li class="">current    = (integer) 1-based position of the item to resume //optional</li>
+<li class="">position   = (integer) seconds played of the current item, 65535 at most //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="play_queue_remove">play_queue_remove<a href="#play_queue_remove" class="hash-link" aria-label="Direct link to play_queue_remove" title="Direct link to play_queue_remove" translate="no">​</a></h3>
+<p>play_queue_remove(filter_str, track: int)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Remove the item at a position. The items after it move up by one, and removing the
+last item deletes the queue</p>
+<ul>
+<li class="">filter_str = (string) name of the queue</li>
+<li class="">track      = (integer) 1-based position of the item to remove</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="play_queue_delete">play_queue_delete<a href="#play_queue_delete" class="hash-link" aria-label="Direct link to play_queue_delete" title="Direct link to play_queue_delete" translate="no">​</a></h3>
+<p>play_queue_delete(filter_str)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Delete a saved queue. The objects in it are untouched</p>
+<ul>
+<li class="">filter_str = (string) name of the queue</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="shares">shares<a href="#shares" class="hash-link" aria-label="Direct link to shares" title="Direct link to shares" translate="no">​</a></h3>
+<p>shares(filter_str: str = False,  exact: int = False, offset=0, limit=0)</p>
+<ul>
+<li class="">filter_str = (string) search the name of a share //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="share">share<a href="#share" class="hash-link" aria-label="Direct link to share" title="Direct link to share" translate="no">​</a></h3>
+<p>share(filter_id: int)</p>
+<p>Return shares by UID</p>
+<ul>
+<li class="">filter_id = (integer) UID of Share</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="share_create">share_create<a href="#share_create" class="hash-link" aria-label="Direct link to share_create" title="Direct link to share_create" translate="no">​</a></h3>
+<p>share_create(filter_id: int, object_type, description=False, expires=False)</p>
+<p>Create a public url that can be used by anyone to stream media.
+Takes the file id with optional description and expires parameters.</p>
+<ul>
+<li class="">filter_id   = (integer) $object_id</li>
+<li class="">object_type = (string) object_type (&#x27;song&#x27;, &#x27;album&#x27;, &#x27;artist&#x27;)</li>
+<li class="">description = (string) description (will be filled for you if empty) //optional</li>
+<li class="">expires     = (integer) days to keep active //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="share_edit">share_edit<a href="#share_edit" class="hash-link" aria-label="Direct link to share_edit" title="Direct link to share_edit" translate="no">​</a></h3>
+<p>share_edit(filter_id: int, can_stream=False, can_download=False, expires=False, description=False)</p>
+<p>Update the description and/or expiration date for an existing share.
+Takes the share id to update with optional description and expires parameters.</p>
+<p>INPUT</p>
+<ul>
+<li class="">filter_id    = (integer) UID of Share</li>
+<li class="">can_stream   = (boolean) 0,1 //optional</li>
+<li class="">can_download = (boolean) 0,1 //optional</li>
+<li class="">expires      = (integer) number of whole days before expiry //optional</li>
+<li class="">description  = (string) update description //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="share_delete">share_delete<a href="#share_delete" class="hash-link" aria-label="Direct link to share_delete" title="Direct link to share_delete" translate="no">​</a></h3>
+<p>share_delete(filter_id: int)</p>
+<p>Delete an existing share.</p>
+<p>INPUT</p>
+<ul>
+<li class="">filter_id = (integer) UID of Share to delete</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalogs">catalogs<a href="#catalogs" class="hash-link" aria-label="Direct link to catalogs" title="Direct link to catalogs" translate="no">​</a></h3>
+<p>catalogs(filter_str: str = False, offset=0, limit=0)</p>
+<ul>
+<li class="">filter_str = (string) search the name of a catalog //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog">catalog<a href="#catalog" class="hash-link" aria-label="Direct link to catalog" title="Direct link to catalog" translate="no">​</a></h3>
+<p>catalog(filter_id: int, offset=0, limit=0)</p>
+<p>Return catalogs by UID</p>
+<ul>
+<li class="">filter_id = (integer) UID of catalog</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog_add">catalog_add<a href="#catalog_add" class="hash-link" aria-label="Direct link to catalog_add" title="Direct link to catalog_add" translate="no">​</a></h3>
+<p>catalog_add(cat_name, cat_path, cat_type=False, media_type=False, file_pattern=False, folder_pattern=False, username=False, password=False)</p>
+<p>Create a new catalog</p>
+<ul>
+<li class="">name           = (string) catalog_name</li>
+<li class="">path           = (string) URL or folder path for your catalog</li>
+<li class="">type           = (string) catalog_type default: local (&#x27;local&#x27;, &#x27;beets&#x27;, &#x27;remote&#x27;, &#x27;subsonic&#x27;, &#x27;seafile&#x27;, &#x27;beetsremote&#x27;) //optional</li>
+<li class="">media_type     = (string) Default: &#x27;music&#x27; (&#x27;music&#x27;, &#x27;podcast&#x27;, &#x27;clip&#x27;, &#x27;tvshow&#x27;, &#x27;movie&#x27;, &#x27;personal_video&#x27;) //optional</li>
+<li class="">file_pattern   = (string) Pattern used identify tags from the file name. Default &#x27;%T - %t&#x27; //optional</li>
+<li class="">folder_pattern = (string) Pattern used identify tags from the folder name. Default &#x27;%a/%A&#x27; //optional</li>
+<li class="">username       = (string) login to remote catalog (&#x27;remote&#x27;, &#x27;subsonic&#x27;, &#x27;seafile&#x27;) //optional</li>
+<li class="">password       = (string) password to remote catalog (&#x27;remote&#x27;, &#x27;subsonic&#x27;, &#x27;seafile&#x27;, &#x27;beetsremote&#x27;) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog_create">catalog_create<a href="#catalog_create" class="hash-link" aria-label="Direct link to catalog_create" title="Direct link to catalog_create" translate="no">​</a></h3>
+<p>catalog_create(cat_name, cat_path, cat_type=False, media_type=False, file_pattern=False, folder_pattern=False, username=False, password=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Create a new catalog. (the canonical name for catalog_add)</p>
+<ul>
+<li class="">name           = (string) catalog_name</li>
+<li class="">path           = (string) URL or folder path for your catalog</li>
+<li class="">type           = (string) catalog_type default: local (&#x27;local&#x27;, &#x27;beets&#x27;, &#x27;remote&#x27;, &#x27;subsonic&#x27;, &#x27;seafile&#x27;, &#x27;beetsremote&#x27;) //optional</li>
+<li class="">media_type     = (string) Default: &#x27;music&#x27; (&#x27;music&#x27;, &#x27;podcast&#x27;, &#x27;clip&#x27;, &#x27;tvshow&#x27;, &#x27;movie&#x27;, &#x27;personal_video&#x27;) //optional</li>
+<li class="">file_pattern   = (string) Pattern used identify tags from the file name. Default &#x27;%T - %t&#x27; //optional</li>
+<li class="">folder_pattern = (string) Pattern used identify tags from the folder name. Default &#x27;%a/%A&#x27; //optional</li>
+<li class="">username       = (string) login to remote catalog (&#x27;remote&#x27;, &#x27;subsonic&#x27;, &#x27;seafile&#x27;) //optional</li>
+<li class="">password       = (string) password to remote catalog (&#x27;remote&#x27;, &#x27;subsonic&#x27;, &#x27;seafile&#x27;, &#x27;beetsremote&#x27;) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog_delete">catalog_delete<a href="#catalog_delete" class="hash-link" aria-label="Direct link to catalog_delete" title="Direct link to catalog_delete" translate="no">​</a></h3>
+<p>catalog_delete(filter_id: int)</p>
+<p>Delete an existing catalog. (if it exists)</p>
+<ul>
+<li class="">filter = (string) catalog_id to delete</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog_action">catalog_action<a href="#catalog_action" class="hash-link" aria-label="Direct link to catalog_action" title="Direct link to catalog_action" translate="no">​</a></h3>
+<p>catalog_action(task, catalog_id)</p>
+<p>Kick off a catalog update or clean for the selected catalog</p>
+<ul>
+<li class="">task       = (string) &#x27;add_to_catalog&#x27;|&#x27;clean_catalog&#x27;|&#x27;verify_catalog&#x27;|&#x27;gather_art&#x27;</li>
+<li class="">catalog_id = (integer) $catalog_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog_file">catalog_file<a href="#catalog_file" class="hash-link" aria-label="Direct link to catalog_file" title="Direct link to catalog_file" translate="no">​</a></h3>
+<p>catalog_file(file, task, catalog_id)</p>
+<p>Perform actions on local catalog files.
+Single file versions of catalog add, clean and verify.
+Make sure you remember to urlencode those file names!</p>
+<ul>
+<li class="">file       = (string) urlencode(FULL path to local file)</li>
+<li class="">task       = (string) &#x27;add&#x27;|&#x27;clean&#x27;|&#x27;verify&#x27;|&#x27;remove&#x27;</li>
+<li class="">catalog_id = (integer) $catalog_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="catalog_folder">catalog_folder<a href="#catalog_folder" class="hash-link" aria-label="Direct link to catalog_folder" title="Direct link to catalog_folder" translate="no">​</a></h3>
+<p>catalog_folder(folder, task, catalog_id)</p>
+<p>Perform actions on local catalog folders.
+Single folder versions of catalog add, clean and verify.
+Make sure you remember to urlencode those folder names!</p>
+<ul>
+<li class="">folder      = (string) urlencode(FULL path to local folder)</li>
+<li class="">task        = (string) &#x27;add&#x27;|&#x27;clean&#x27;|&#x27;verify&#x27;|&#x27;remove&#x27;</li>
+<li class="">catalog_id  = (integer) $catalog_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcasts">podcasts<a href="#podcasts" class="hash-link" aria-label="Direct link to podcasts" title="Direct link to podcasts" translate="no">​</a></h3>
+<p>podcasts(filter_str: str = False, exact: int = False, offset=0, limit=0)</p>
+<ul>
+<li class="">filter_str = (string) search the name of a podcast //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast">podcast<a href="#podcast" class="hash-link" aria-label="Direct link to podcast" title="Direct link to podcast" translate="no">​</a></h3>
+<p>podcast(filter_id: int, include=False)</p>
+<p>Return podcasts by UID</p>
+<ul>
+<li class="">filter_id = (integer) UID of Podcast</li>
+<li class="">include   = (string) &#x27;episodes&#x27; Include episodes with the response //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_create">podcast_create<a href="#podcast_create" class="hash-link" aria-label="Direct link to podcast_create" title="Direct link to podcast_create" translate="no">​</a></h3>
+<p>podcast_create(url, catalog_id)</p>
+<p>Return podcasts by UID</p>
+<ul>
+<li class="">url        = (string) rss url for podcast</li>
+<li class="">catalog_id = (string) podcast catalog</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_edit">podcast_edit<a href="#podcast_edit" class="hash-link" aria-label="Direct link to podcast_edit" title="Direct link to podcast_edit" translate="no">​</a></h3>
+<p>podcast_edit(filter_id: int, feed=False, title=False, website=False, description=False, generator=False, copyright_str=False)</p>
+<p>Update the description and/or expiration date for an existing podcast.
+Takes the podcast id to update with optional description and expires parameters.</p>
+<ul>
+<li class="">filter_id     = (integer) $podcast_id</li>
+<li class="">feed          = (string) feed url (xml!) //optional</li>
+<li class="">title         = (string) title string //optional</li>
+<li class="">website       = (string) source website url //optional</li>
+<li class="">description   = (string) //optional</li>
+<li class="">generator     = (string) //optional</li>
+<li class="">copyright_str = (string) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_delete">podcast_delete<a href="#podcast_delete" class="hash-link" aria-label="Direct link to podcast_delete" title="Direct link to podcast_delete" translate="no">​</a></h3>
+<p>podcast_delete(filter_id: int)</p>
+<p>Delete an existing podcast.</p>
+<ul>
+<li class="">filter_id = (integer) UID of podcast to delete</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_episodes">podcast_episodes<a href="#podcast_episodes" class="hash-link" aria-label="Direct link to podcast_episodes" title="Direct link to podcast_episodes" translate="no">​</a></h3>
+<p>podcast_episodes(filter_id: int, offset=0, limit=0)</p>
+<ul>
+<li class="">filter_id = (string) UID of podcast</li>
+<li class="">offset    = (integer) //optional</li>
+<li class="">limit     = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_episode">podcast_episode<a href="#podcast_episode" class="hash-link" aria-label="Direct link to podcast_episode" title="Direct link to podcast_episode" translate="no">​</a></h3>
+<p>podcast_episode(filter_id: int)</p>
+<p>Return podcast_episodes by UID</p>
+<ul>
+<li class="">filter_id = (integer) UID of Podcast</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_episode_delete">podcast_episode_delete<a href="#podcast_episode_delete" class="hash-link" aria-label="Direct link to podcast_episode_delete" title="Direct link to podcast_episode_delete" translate="no">​</a></h3>
+<p>podcast_episode_delete(filter_id: int)</p>
+<p>Delete an existing podcast_episode.</p>
+<ul>
+<li class="">filter_id = (integer) UID of podcast_episode to delete</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="podcast_episode_update">podcast_episode_update<a href="#podcast_episode_update" class="hash-link" aria-label="Direct link to podcast_episode_update" title="Direct link to podcast_episode_update" translate="no">​</a></h3>
+<p>podcast_episode_update(filter_id: int)</p>
+<p>MINIMUM_API_VERSION=8.6.0</p>
+<p>Download the file of a pending or skipped podcast_episode, ignoring the configured download limit.</p>
+<p>An episode that already has its file is returned unchanged.</p>
+<ul>
+<li class="">filter_id = (integer) UID of podcast_episode</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="update_podcast">update_podcast<a href="#update_podcast" class="hash-link" aria-label="Direct link to update_podcast" title="Direct link to update_podcast" translate="no">​</a></h3>
+<p>update_podcast(filter_id: int, download=None)</p>
+<p>Sync and download new podcast episodes</p>
+<ul>
+<li class="">filter_id = (integer) UID of Podcast</li>
+<li class="">download  = (integer) 0, 1 //optional, API8 only. 0 refreshes the feed only, 1 also downloads every pending episode. Omitted keeps the configured download limit</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="search_songs">search_songs<a href="#search_songs" class="hash-link" aria-label="Direct link to search_songs" title="Direct link to search_songs" translate="no">​</a></h3>
+<p>search_songs(filter_str, offset=0, limit=0)</p>
+<p>This searches the songs and returns... songs</p>
+<ul>
+<li class="">filter_str = (string) search the name of a song</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="advanced_search">advanced_search<a href="#advanced_search" class="hash-link" aria-label="Direct link to advanced_search" title="Direct link to advanced_search" translate="no">​</a></h3>
+<p>advanced_search(rules, operator=&#x27;and&#x27;, object_type=&#x27;song&#x27;, offset=0, limit=0, random=0)</p>
+<p>Perform an advanced search given passed rules
+the rules can occur multiple times and are joined by the operator item.</p>
+<p>Refer to the wiki for further information
+<a href="http://ampache.org/api/api-advanced-search" target="_blank" rel="noopener noreferrer" class="">http://ampache.org/api/api-advanced-search</a></p>
+<ul>
+<li class="">rules       = (array) = [[rule_1,rule_1_operator,rule_1_input], [rule_2,rule_2_operator,rule_2_input], [etc]]</li>
+<li class="">operator    = (string) &#x27;and&#x27;|&#x27;or&#x27; (whether to match one rule or all) //optional</li>
+<li class="">object_type = (string)  //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+<li class="">random      = (integer) 0|1&#x27; //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="search">search<a href="#search" class="hash-link" aria-label="Direct link to search" title="Direct link to search" translate="no">​</a></h3>
+<p>search(rules, operator=&#x27;and&#x27;, object_type=&#x27;song&#x27;, offset=0, limit=0, random=0)</p>
+<p>Perform an advanced search given passed rules. (the canonical name for advanced_search)
+The rules can occur multiple times and are joined by the operator item.</p>
+<p>Refer to the wiki for further information
+<a href="https://ampache.org/api/api-advanced-search" target="_blank" rel="noopener noreferrer" class="">https://ampache.org/api/api-advanced-search</a></p>
+<ul>
+<li class="">rules       = (array) = [[rule_1,rule_1_operator,rule_1_input],[rule_2,rule_2_operator,rule_2_input],[etc]]</li>
+<li class="">operator    = (string) &#x27;and&#x27;|&#x27;or&#x27; (whether to match one rule or all) //optional</li>
+<li class="">object_type = (string) //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+<li class="">random      = (integer) 0|1 //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="search_group">search_group<a href="#search_group" class="hash-link" aria-label="Direct link to search_group" title="Direct link to search_group" translate="no">​</a></h3>
+<p>search_group(rules, operator=&#x27;and&#x27;, object_type=&#x27;all&#x27;, offset=0, limit=0, random=0)</p>
+<p>MINIMUM_API_VERSION=6.3.0</p>
+<p>Perform a search given passed rules and return matching objects in a group.
+If the rules do not exist for the object type, or would return the entire table, they will not return objects</p>
+<ul>
+<li class="">rules       = (array) = [[rule_1,rule_1_operator,rule_1_input],[rule_2,rule_2_operator,rule_2_input],[etc]]</li>
+<li class="">operator    = (string) &#x27;and&#x27;|&#x27;or&#x27; (whether to match one rule or all) //optional</li>
+<li class="">object_type = (string) //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+<li class="">random      = (integer) 0|1 //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="search_rules">search_rules<a href="#search_rules" class="hash-link" aria-label="Direct link to search_rules" title="Direct link to search_rules" translate="no">​</a></h3>
+<p>search_rules(filter_str)</p>
+<p>MINIMUM_API_VERSION=6.8.0</p>
+<p>Print a list of valid search rules for your search type</p>
+<ul>
+<li class="">filter_str = (string) &#x27;song&#x27;, &#x27;album&#x27;, &#x27;song_artist&#x27;, &#x27;album_artist&#x27;, &#x27;artist&#x27;, &#x27;label&#x27;, &#x27;playlist&#x27;, &#x27;podcast&#x27;, &#x27;podcast_episode&#x27;, &#x27;genre&#x27;, &#x27;user&#x27;, &#x27;video&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="videos">videos<a href="#videos" class="hash-link" aria-label="Direct link to videos" title="Direct link to videos" translate="no">​</a></h3>
+<p>videos(filter_str: str = False, exact: int = False, offset=0, limit=0)</p>
+<p>This returns video objects!</p>
+<ul>
+<li class="">filter_str = (string) search the name of a video //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="video">video<a href="#video" class="hash-link" aria-label="Direct link to video" title="Direct link to video" translate="no">​</a></h3>
+<p>video(filter_id: int)</p>
+<p>This returns a single video</p>
+<ul>
+<li class="">filter_id = (integer) $video_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="localplay">localplay<a href="#localplay" class="hash-link" aria-label="Direct link to localplay" title="Direct link to localplay" translate="no">​</a></h3>
+<p>localplay(command, oid=False, otype=False, clear=0)</p>
+<p>This is for controlling localplay</p>
+<ul>
+<li class="">command = (string) &#x27;next&#x27;, &#x27;prev&#x27;, &#x27;stop&#x27;, &#x27;play&#x27;, &#x27;pause&#x27;, &#x27;add&#x27;, &#x27;volume_up&#x27;, &#x27;volume_down&#x27;, &#x27;volume_mute&#x27;, &#x27;delete_all&#x27;, &#x27;skip&#x27;, &#x27;status&#x27;</li>
+<li class="">oid     = (integer) object_id //optional</li>
+<li class="">otype   = (string) &#x27;Song&#x27;, &#x27;Video&#x27;, &#x27;Podcast_Episode&#x27;, &#x27;Channel&#x27;, &#x27;Broadcast&#x27;, &#x27;Democratic&#x27;, &#x27;Live_Stream&#x27; //optional</li>
+<li class="">clear   = (integer) 0,1 Clear the current playlist before adding //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="localplay_songs">localplay_songs<a href="#localplay_songs" class="hash-link" aria-label="Direct link to localplay_songs" title="Direct link to localplay_songs" translate="no">​</a></h3>
+<p>localplay()</p>
+<p>Get the list of songs in your localplay playlist</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="democratic">democratic<a href="#democratic" class="hash-link" aria-label="Direct link to democratic" title="Direct link to democratic" translate="no">​</a></h3>
+<p>democratic(method, oid)</p>
+<p>This is for controlling democratic play</p>
+<ul>
+<li class="">oid    = (integer) object_id (song_id|playlist_id)</li>
+<li class="">method = (string) &#x27;vote&#x27;|&#x27;devote&#x27;|&#x27;playlist&#x27;|&#x27;play&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stats">stats<a href="#stats" class="hash-link" aria-label="Direct link to stats" title="Direct link to stats" translate="no">​</a></h3>
+<p>stats(object_type, filter_str=&#x27;random&#x27;, username=False, user_id=False, offset=0, limit=0)</p>
+<p>This gets library stats for different object types. When filter is null get some random items instead</p>
+<ul>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;album&#x27;|&#x27;artist&#x27;</li>
+<li class="">filter_str  = (string) &#x27;newest&#x27;|&#x27;highest&#x27;|&#x27;frequent&#x27;|&#x27;recent&#x27;|&#x27;flagged&#x27;|&#x27;random&#x27;</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+<li class="">user_id     = (integer) //optional</li>
+<li class="">username    = (string) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="now_playing">now_playing<a href="#now_playing" class="hash-link" aria-label="Direct link to now_playing" title="Direct link to now_playing" translate="no">​</a></h3>
+<p>now_playing()</p>
+<p>MINIMUM_API_VERSION=6.3.1</p>
+<p>Get what is currently being played by all users.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="player">player<a href="#player" class="hash-link" aria-label="Direct link to player" title="Direct link to player" translate="no">​</a></h3>
+<p>player(filter_str, object_type=&#x27;song&#x27;, state=&#x27;play&#x27;, play_time=0, client=&#x27;python3-ampache&#x27;, offset=0, limit=0)</p>
+<p>MINIMUM_API_VERSION=6.4.0</p>
+<p>Inform the server about the state of your client. (Song you are playing, Play/Pause state, etc.)</p>
+<ul>
+<li class="">filter_str  = (integer) $object_id</li>
+<li class="">object_type = (string) &#x27;song&#x27;, &#x27;podcast_episode&#x27;, &#x27;video&#x27;, DEFAULT &#x27;song&#x27; //optional</li>
+<li class="">state       = (string) &#x27;play&#x27;, &#x27;stop&#x27;, DEFAULT &#x27;play&#x27; //optional</li>
+<li class="">play_time   = (integer) current song time in whole seconds, DEFAULT 0 //optional</li>
+<li class="">client      = (string) $agent, DEFAULT &#x27;python3-ampache&#x27; //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="users">users<a href="#users" class="hash-link" aria-label="Direct link to users" title="Direct link to users" translate="no">​</a></h3>
+<p>users()</p>
+<p>Get ids and usernames for your site users</p>
+<p>INPUTS</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user">user<a href="#user" class="hash-link" aria-label="Direct link to user" title="Direct link to user" translate="no">​</a></h3>
+<p>user(username)</p>
+<p>This gets a user&#x27;s public information</p>
+<ul>
+<li class="">username = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="followers">followers<a href="#followers" class="hash-link" aria-label="Direct link to followers" title="Direct link to followers" translate="no">​</a></h3>
+<p>followers(username)</p>
+<p>This gets a user&#x27;s followers</p>
+<ul>
+<li class="">username = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="following">following<a href="#following" class="hash-link" aria-label="Direct link to following" title="Direct link to following" translate="no">​</a></h3>
+<p>following(username)</p>
+<p>This get the user list followed by an user</p>
+<ul>
+<li class="">username = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="toggle_follow">toggle_follow<a href="#toggle_follow" class="hash-link" aria-label="Direct link to toggle_follow" title="Direct link to toggle_follow" translate="no">​</a></h3>
+<p>toggle_follow(username)</p>
+<p>This follow/unfollow an user</p>
+<ul>
+<li class="">username = (string)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="last_shouts">last_shouts<a href="#last_shouts" class="hash-link" aria-label="Direct link to last_shouts" title="Direct link to last_shouts" translate="no">​</a></h3>
+<p>last_shouts(username, limit=0)</p>
+<p>This get the latest posted shouts</p>
+<ul>
+<li class="">username = (string)</li>
+<li class="">limit    = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="rate">rate<a href="#rate" class="hash-link" aria-label="Direct link to rate" title="Direct link to rate" translate="no">​</a></h3>
+<p>rate(object_type, object_id, rating)</p>
+<p>This rates a library item</p>
+<ul>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;album&#x27;|&#x27;artist&#x27;</li>
+<li class="">object_id   = (integer) $object_id</li>
+<li class="">rating      = (integer) 0|1|2|3|4|5</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="flag">flag<a href="#flag" class="hash-link" aria-label="Direct link to flag" title="Direct link to flag" translate="no">​</a></h3>
+<p>flag(object_type, object_id, flagbool)</p>
+<p>This flags a library item as a favorite</p>
+<p>Setting flagbool to true (1) will set the flag
+Setting flagbool to false (0) will remove the flag</p>
+<ul>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;album&#x27;|&#x27;artist&#x27;</li>
+<li class="">object_id   = (integer) $object_id</li>
+<li class="">flagbool    = (boolean|integer) (True,False | 0|1)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="record_play">record_play<a href="#record_play" class="hash-link" aria-label="Direct link to record_play" title="Direct link to record_play" translate="no">​</a></h3>
+<p>record_play(object_id, user_id, client=&#x27;AmpacheAPI&#x27;)</p>
+<p>Take a song_id and update the object_count and user_activity table with a play.
+This allows other sources to record play history to ampache</p>
+<ul>
+<li class="">object_id = (integer) $object_id</li>
+<li class="">user_id   = (integer) $user_id</li>
+<li class="">client    = (string) $agent //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scrobble">scrobble<a href="#scrobble" class="hash-link" aria-label="Direct link to scrobble" title="Direct link to scrobble" translate="no">​</a></h3>
+<p>scrobble(title, artist_name, album_name, mbtitle=False, mbartist=False, mbalbum=False, stime=False, client=&#x27;AmpacheAPI&#x27;)</p>
+<p>Search for a song using text info and then record a play if found.
+This allows other sources to record play history to ampache</p>
+<ul>
+<li class="">title       = (string) song title</li>
+<li class="">artist_name = (string) artist name</li>
+<li class="">album_name  = (string) album name</li>
+<li class="">mbtitle     = (string) song mbid //optional</li>
+<li class="">mbartist    = (string) artist mbid //optional</li>
+<li class="">mbalbum     = (string) album mbid //optional</li>
+<li class="">stime       = (integer) UNIXTIME() //optional</li>
+<li class="">client      = (string) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="timeline">timeline<a href="#timeline" class="hash-link" aria-label="Direct link to timeline" title="Direct link to timeline" translate="no">​</a></h3>
+<p>timeline(username, limit=0, since=0)</p>
+<p>This get a user timeline</p>
+<ul>
+<li class="">username = (string)</li>
+<li class="">limit    = (integer) //optional</li>
+<li class="">since    = (integer) UNIXTIME() //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="friends_timeline">friends_timeline<a href="#friends_timeline" class="hash-link" aria-label="Direct link to friends_timeline" title="Direct link to friends_timeline" translate="no">​</a></h3>
+<p>friends_timeline(limit=0, since=0)</p>
+<p>This get current user friends timeline</p>
+<ul>
+<li class="">limit = (integer) //optional</li>
+<li class="">since = (integer) UNIXTIME() //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="update_from_tags">update_from_tags<a href="#update_from_tags" class="hash-link" aria-label="Direct link to update_from_tags" title="Direct link to update_from_tags" translate="no">​</a></h3>
+<p>update_from_tags(ampache_type, ampache_id)</p>
+<p>updates a single album,artist,song from the tag data</p>
+<ul>
+<li class="">object_type = (string) &#x27;artist&#x27;|&#x27;album&#x27;|&#x27;song&#x27;</li>
+<li class="">object_id   = (integer) $artist_id, $album_id, $song_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="update_art">update_art<a href="#update_art" class="hash-link" aria-label="Direct link to update_art" title="Direct link to update_art" translate="no">​</a></h3>
+<p>update_art(ampache_type, ampache_id, overwrite=False)</p>
+<p>updates a single album, artist, song looking for art files
+Doesn&#x27;t overwrite existing art by default.</p>
+<ul>
+<li class="">object_type = (string) &#x27;artist&#x27;|&#x27;album&#x27;|&#x27;song&#x27;</li>
+<li class="">object_id   = (integer) $artist_id, $album_id, $song_id</li>
+<li class="">overwrite   = (boolean|integer) (True,False | 0|1) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="update_artist_info">update_artist_info<a href="#update_artist_info" class="hash-link" aria-label="Direct link to update_artist_info" title="Direct link to update_artist_info" translate="no">​</a></h3>
+<p>update_artist_info(object_id)</p>
+<p>Update artist information and fetch similar artists from last.fm
+Make sure lastfm_api_key is set in your configuration file</p>
+<ul>
+<li class="">object_id = (integer) $artist_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_external_metadata">get_external_metadata<a href="#get_external_metadata" class="hash-link" aria-label="Direct link to get_external_metadata" title="Direct link to get_external_metadata" translate="no">​</a></h3>
+<p>get_external_metadata(filter_id, object_type)</p>
+<p>get data from metadata plugins</p>
+<ul>
+<li class="">filter_id   = (string) $song_id / $album_id / $artist_id</li>
+<li class="">object_type = (string) &#x27;song&#x27;, &#x27;artist&#x27;, &#x27;album&#x27;</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_lyrics">get_lyrics<a href="#get_lyrics" class="hash-link" aria-label="Direct link to get_lyrics" title="Direct link to get_lyrics" translate="no">​</a></h3>
+<p>get_lyrics(filter_id, plugins=False)</p>
+<p>MINIMUM_API_VERSION=6.9.0</p>
+<p>Return database lyrics, or search with plugins, by song id</p>
+<ul>
+<li class="">filter_id = (string) $song_id</li>
+<li class="">plugins   = (integer) 0,1, if false disable plugin lookup (Default: 1) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="upload">upload<a href="#upload" class="hash-link" aria-label="Direct link to upload" title="Direct link to upload" translate="no">​</a></h3>
+<p>upload(file_path, filename=False, license_id=False, artist_id=False, artist_name=False, album_id=False, album_name=False, raw_body=False, content_type=False)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Add a media file to the catalog named by the &#x27;upload_catalog&#x27; preference.</p>
+<p>The file is sent as a multipart form field named &#x27;upl&#x27; or, with raw_body, as the raw request body with &#x27;filename&#x27; naming it.</p>
+<p>ACCESS REQUIRED: the &#x27;allow_upload&#x27; preference, at the access level set by &#x27;upload_access_level&#x27;</p>
+<p>NOTE an artist or album owned by another user is refused, and a file that fails to be added is removed from the catalog directory again. A name already present in the catalog is refused rather than renamed and only the file name is used (any path in it is ignored)</p>
+<ul>
+<li class="">file_path    = (string) full path to the local file being sent</li>
+<li class="">filename     = (string) name to store it as (Default: the name of file_path) //optional</li>
+<li class="">license_id   = (integer) $license_id, required when &#x27;licensing&#x27; is enabled //optional</li>
+<li class="">artist_id    = (integer) $artist_id //optional</li>
+<li class="">artist_name  = (string) create or reuse an artist you own //optional</li>
+<li class="">album_id     = (integer) $album_id //optional</li>
+<li class="">album_name   = (string) create or reuse an album you own //optional</li>
+<li class="">raw_body     = (boolean) 0,1, send the file as the raw request body //optional</li>
+<li class="">content_type = (string) media type of the file (Default: guessed from the name) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="stream">stream<a href="#stream" class="hash-link" aria-label="Direct link to stream" title="Direct link to stream" translate="no">​</a></h3>
+<p>stream(object_id, object_type, destination)</p>
+<p>stream a song or podcast episode</p>
+<ul>
+<li class="">object_id   = (string) $song_id / $podcast_episode_id</li>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;podcast&#x27;</li>
+<li class="">destination = (string) full file path</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="download">download<a href="#download" class="hash-link" aria-label="Direct link to download" title="Direct link to download" translate="no">​</a></h3>
+<p>download(object_id, object_type, destination, transcode=&#x27;raw&#x27;)</p>
+<p>download a song or podcast episode</p>
+<ul>
+<li class="">object_id   = (string) $song_id / $podcast_episode_id</li>
+<li class="">object_type = (string) &#x27;song&#x27;|&#x27;podcast&#x27;</li>
+<li class="">destination = (string) full file path</li>
+<li class="">transcode   = (string) &#x27;mp3&#x27;, &#x27;ogg&#x27;, etc. (&#x27;raw&#x27; / original by default) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="random">random<a href="#random" class="hash-link" aria-label="Direct link to random" title="Direct link to random" translate="no">​</a></h3>
+<p>random(destination, object_type=&#x27;song&#x27;, filter_id=False, stats=1, transcode=False, bitrate=False, offset=0)</p>
+<p>MINIMUM_API_VERSION=8.0.0</p>
+<p>Pick a random object and stream it.
+The server responds with a 302 redirect to the stream url, which is followed here.</p>
+<p>Unlike stream, an object id is optional; a container type resolves to a random song from within that container.</p>
+<ul>
+<li class="">destination = (string) full file path</li>
+<li class="">object_type = (string) &#x27;album&#x27;, &#x27;album_artist&#x27;, &#x27;album_disk&#x27;, &#x27;artist&#x27;, &#x27;catalog&#x27;, &#x27;favorite&#x27;, &#x27;genre&#x27;, &#x27;label&#x27;, &#x27;playlist&#x27;, &#x27;podcast_episode&#x27;, &#x27;rating&#x27;, &#x27;search&#x27;, &#x27;song&#x27;, &#x27;song_artist&#x27;, &#x27;video&#x27;, DEFAULT &#x27;song&#x27; //optional</li>
+<li class="">filter_id   = (string) $object_id of the container to pick from //optional</li>
+<li class="">stats       = (integer) 0,1, if false disable stat recording //optional SONG ONLY</li>
+<li class="">transcode   = (string) &#x27;mp3&#x27;, &#x27;ogg&#x27;, etc. (sent as <code>format</code>) //optional SONG ONLY</li>
+<li class="">bitrate     = (integer) max bitrate for transcoding in bytes (e.g. 192000=192Kb) //optional SONG ONLY</li>
+<li class="">offset      = (integer) start streaming from this time offset in seconds //optional</li>
+</ul>
+<p>NOTE &#x27;favorite&#x27; reads filter_id as a flag value (1, or unset, for flagged; 0 for not flagged) and &#x27;rating&#x27; as a star value (1-5 for that many stars or more, 0 for unrated, unset for any rated song) rather than as an object id</p>
+<p>NOTE filter_id is read against the table named by object_type and those id spaces overlap, so an album id and an album_disk id of the same number are different objects</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_art">get_art<a href="#get_art" class="hash-link" aria-label="Direct link to get_art" title="Direct link to get_art" translate="no">​</a></h3>
+<p>get_art(object_id, object_type, destination)</p>
+<p>get the binary art for an item</p>
+<ul>
+<li class="">object_id   = (string) $song_id / $podcast_episode_id</li>
+<li class="">object_type = (string) &#x27;song&#x27;, &#x27;artist&#x27;, &#x27;album&#x27;, &#x27;playlist&#x27;, &#x27;search&#x27;, &#x27;podcast&#x27;</li>
+<li class="">destination = (string) output file path</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_create">user_create<a href="#user_create" class="hash-link" aria-label="Direct link to user_create" title="Direct link to user_create" translate="no">​</a></h3>
+<p>user_create(username: str, password: str, email: str, fullname: str = False, disable=False)</p>
+<p>Create a new user. (Requires the username, password and email.) @param array $input</p>
+<ul>
+<li class="">username    = (string) $username</li>
+<li class="">password    = (string) hash(&#x27;sha256&#x27;, $password))</li>
+<li class="">email       = (string) &#x27;<a href="mailto:user@gmail.com" target="_blank" rel="noopener noreferrer" class="">user@gmail.com</a>&#x27;</li>
+<li class="">fullname    = (string) //optional</li>
+<li class="">disable     = (boolean|integer) (True,False | 0|1) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_edit">user_edit<a href="#user_edit" class="hash-link" aria-label="Direct link to user_edit" title="Direct link to user_edit" translate="no">​</a></h3>
+<p>user_edit(username, password=False, fullname=False, email=False, website=False, state=False, city=False, disable=False, maxbitrate=False)</p>
+<p>Update an existing user. @param array $input</p>
+<p>(Alias for old function user_update redirects to this method)</p>
+<ul>
+<li class="">username   = (string) $username</li>
+<li class="">password   = (string) hash(&#x27;sha256&#x27;, $password)) //optional</li>
+<li class="">fullname   = (string) //optional</li>
+<li class="">email      = (string) &#x27;<a href="mailto:user@gmail.com" target="_blank" rel="noopener noreferrer" class="">user@gmail.com</a>&#x27; //optional</li>
+<li class="">website    = (string) //optional</li>
+<li class="">state      = (string) //optional</li>
+<li class="">city       = (string) //optional</li>
+<li class="">disable    = (boolean|integer) (True,False | 0|1) //optional</li>
+<li class="">maxbitrate = (string) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_delete">user_delete<a href="#user_delete" class="hash-link" aria-label="Direct link to user_delete" title="Direct link to user_delete" translate="no">​</a></h3>
+<p>user_delete(username)</p>
+<p>Delete an existing user. @param array $input</p>
+<ul>
+<li class="">username = (string) $username</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_preferences">user_preferences<a href="#user_preferences" class="hash-link" aria-label="Direct link to user_preferences" title="Direct link to user_preferences" translate="no">​</a></h3>
+<p>user_preferences()</p>
+<p>Returns user_preferences</p>
+<p>INPUTS</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user_preference">user_preference<a href="#user_preference" class="hash-link" aria-label="Direct link to user_preference" title="Direct link to user_preference" translate="no">​</a></h3>
+<p>user_preference(filter_str)</p>
+<p>Returns preference based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a preference //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="system_preferences">system_preferences<a href="#system_preferences" class="hash-link" aria-label="Direct link to system_preferences" title="Direct link to system_preferences" translate="no">​</a></h3>
+<p>system_preferences()</p>
+<p>Returns system_preferences</p>
+<p>INPUTS</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="system_preference">system_preference<a href="#system_preference" class="hash-link" aria-label="Direct link to system_preference" title="Direct link to system_preference" translate="no">​</a></h3>
+<p>system_preference(filter_str)</p>
+<p>Returns preference based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a preference //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="system_update">system_update<a href="#system_update" class="hash-link" aria-label="Direct link to system_update" title="Direct link to system_update" translate="no">​</a></h3>
+<p>system_update()</p>
+<p>update ampache</p>
+<p>INPUTS</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="preference_create">preference_create<a href="#preference_create" class="hash-link" aria-label="Direct link to preference_create" title="Direct link to preference_create" translate="no">​</a></h3>
+<p>preference_create(filter_str, type_str, default, category, description=False, subcategory=False, level=100)</p>
+<p>Returns preference based on the specified filter_str</p>
+<ul>
+<li class="">filter_str  = (string) search the name of a preference</li>
+<li class="">type_str    = (string) &#x27;boolean&#x27;, &#x27;integer&#x27;, &#x27;string&#x27;, &#x27;special&#x27;</li>
+<li class="">default     = (string|integer) default value</li>
+<li class="">category    = (string) &#x27;interface&#x27;, &#x27;internal&#x27;, &#x27;options&#x27;, &#x27;playlist&#x27;, &#x27;plugins&#x27;, &#x27;streaming&#x27;, &#x27;system&#x27;</li>
+<li class="">description = (string) description of preference //optional</li>
+<li class="">subcategory = (string) $subcategory //optional</li>
+<li class="">level       = (integer) access level required to change the value (default 100) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="preference_edit">preference_edit<a href="#preference_edit" class="hash-link" aria-label="Direct link to preference_edit" title="Direct link to preference_edit" translate="no">​</a></h3>
+<p>preference_edit(filter_str, value, apply_all=0)</p>
+<p>Returns preference based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a preference</li>
+<li class="">value      = (string|integer) Preference value</li>
+<li class="">apply_all  = (boolean) apply to all users //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="preference_delete">preference_delete<a href="#preference_delete" class="hash-link" aria-label="Direct link to preference_delete" title="Direct link to preference_delete" translate="no">​</a></h3>
+<p>preference_delete(filter_str)</p>
+<p>Returns preference based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a preference</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="licenses">licenses<a href="#licenses" class="hash-link" aria-label="Direct link to licenses" title="Direct link to licenses" translate="no">​</a></h3>
+<p>licenses(filter_str: str = False, exact: int = False, add: int = False, update: int = False, offset=0, limit=0)</p>
+<p>Returns licenses based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a license //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">add        = (integer) UNIXTIME() //optional</li>
+<li class="">update     = (integer) UNIXTIME() //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license">license<a href="#license" class="hash-link" aria-label="Direct link to license" title="Direct link to license" translate="no">​</a></h3>
+<p>license(filter_id: int)</p>
+<p>returns a single license</p>
+<ul>
+<li class="">filter_id = (integer) $license_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="license_songs">license_songs<a href="#license_songs" class="hash-link" aria-label="Direct link to license_songs" title="Direct link to license_songs" translate="no">​</a></h3>
+<p>license_songs(filter_id: int)</p>
+<p>returns a songs for a single license ID</p>
+<ul>
+<li class="">filter_id = (integer) $license_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="live_streams">live_streams<a href="#live_streams" class="hash-link" aria-label="Direct link to live_streams" title="Direct link to live_streams" translate="no">​</a></h3>
+<p>live_streams(filter_str: str = False, exact: int = False, offset=0, limit=0):</p>
+<p>Returns live_streams based on the specified filter_str</p>
+<ul>
+<li class="">filter_str  = (string) search the name of a live_stream //optional</li>
+<li class="">exact       = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset      = (integer) //optional</li>
+<li class="">limit       = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="live_stream">live_stream<a href="#live_stream" class="hash-link" aria-label="Direct link to live_stream" title="Direct link to live_stream" translate="no">​</a></h3>
+<p>live_stream(filter_id: int)</p>
+<p>Returns a single live_stream based on UID</p>
+<ul>
+<li class="">filter_id   = (integer) $live_stream_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="live_stream_create">live_stream_create<a href="#live_stream_create" class="hash-link" aria-label="Direct link to live_stream_create" title="Direct link to live_stream_create" translate="no">​</a></h3>
+<p>live_stream_create(name: str, stream_url: str, codec: str, catalog_id: int, site_url: str = &#x27;&#x27;):</p>
+<p>Create a live_stream (radio station) object.</p>
+<ul>
+<li class="">name     = (string) Stream title</li>
+<li class="">url      = (string) URL of the http/s stream</li>
+<li class="">codec    = (string) stream codec (&#x27;mp3&#x27;, &#x27;flac&#x27;, &#x27;ogg&#x27;, &#x27;vorbis&#x27;, &#x27;opus&#x27;, &#x27;aac&#x27;, &#x27;alac&#x27;)</li>
+<li class="">catalog  = (int) Catalog ID to associate with this stream</li>
+<li class="">site_url = (string) Homepage URL of the stream //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="live_stream_edit">live_stream_edit<a href="#live_stream_edit" class="hash-link" aria-label="Direct link to live_stream_edit" title="Direct link to live_stream_edit" translate="no">​</a></h3>
+<p>live_stream_edit(filter_id, name: str = &#x27;&#x27;, stream_url: str = &#x27;&#x27;, codec: str = &#x27;&#x27;, catalog_id: int = 0, site_url: str = &#x27;&#x27;):</p>
+<p>Edit a live_stream (radio station) object.</p>
+<ul>
+<li class="">filter   = (string) object_id</li>
+<li class="">name     = (string) Stream title //optional</li>
+<li class="">url      = (string) URL of the http/s stream //optional</li>
+<li class="">codec    = (string) stream codec (&#x27;mp3&#x27;, &#x27;flac&#x27;, &#x27;ogg&#x27;, &#x27;vorbis&#x27;, &#x27;opus&#x27;, &#x27;aac&#x27;, &#x27;alac&#x27;) //optional</li>
+<li class="">catalog  = (int) Catalog ID to associate with this stream //optional</li>
+<li class="">site_url = (string) Homepage URL of the stream //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="live_stream_delete">live_stream_delete<a href="#live_stream_delete" class="hash-link" aria-label="Direct link to live_stream_delete" title="Direct link to live_stream_delete" translate="no">​</a></h3>
+<p>live_stream_delete(self, filter_id: int):</p>
+<p>Delete an existing live_stream (radio station). (if it exists)</p>
+<ul>
+<li class="">filter_id = (integer) object_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="labels">labels<a href="#labels" class="hash-link" aria-label="Direct link to labels" title="Direct link to labels" translate="no">​</a></h3>
+<p>labels(filter_str: str = False, exact: int = False, offset=0, limit=0)</p>
+<p>Returns labels based on the specified filter_str</p>
+<ul>
+<li class="">filter_str = (string) search the name of a label //optional</li>
+<li class="">exact      = (integer) 0,1, if true filter is exact rather then fuzzy //optional</li>
+<li class="">offset     = (integer) //optional</li>
+<li class="">limit      = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="label">label<a href="#label" class="hash-link" aria-label="Direct link to label" title="Direct link to label" translate="no">​</a></h3>
+<p>label(filter_id: int)</p>
+<p>returns a single label</p>
+<ul>
+<li class="">filter_id = (integer) $label_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="label_artists">label_artists<a href="#label_artists" class="hash-link" aria-label="Direct link to label_artists" title="Direct link to label_artists" translate="no">​</a></h3>
+<p>label_artists(filter_id: int)</p>
+<p>returns a artists for a single label ID</p>
+<ul>
+<li class="">filter_id = (integer) $label_id</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_bookmark">get_bookmark<a href="#get_bookmark" class="hash-link" aria-label="Direct link to get_bookmark" title="Direct link to get_bookmark" translate="no">​</a></h3>
+<p>get_bookmark(filter_id: str, object_type: str, include=False)</p>
+<p>Get the bookmark from it&#x27;s object_id and object_type.</p>
+<ul>
+<li class="">filter_id   = (integer) object_id</li>
+<li class="">object_type = (string) object_type (&#x27;song&#x27;, &#x27;video&#x27;, &#x27;podcast_episode&#x27;)</li>
+<li class="">include     = (integer) 0,1, if true include the object in the bookmark //optional</li>
+<li class="">all         = (integer) 0,1, if true every bookmark related to the object //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bookmarks">bookmarks<a href="#bookmarks" class="hash-link" aria-label="Direct link to bookmarks" title="Direct link to bookmarks" translate="no">​</a></h3>
+<p>bookmarks(client=False, include=False)</p>
+<p>Get information about bookmarked media this user is allowed to manage.</p>
+<ul>
+<li class="">client  = (string) filter by bookmark_id //optional</li>
+<li class="">include = (integer) 0,1, if true include the object in the bookmark //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bookmark">bookmark<a href="#bookmark" class="hash-link" aria-label="Direct link to bookmark" title="Direct link to bookmark" translate="no">​</a></h3>
+<p>bookmark(filter_id: str, include=False):</p>
+<p>Get information about bookmarked media this user is allowed to manage.</p>
+<ul>
+<li class="">filter  = (string) bookmark_id</li>
+<li class="">include = (integer) 0,1, if true include the object in the bookmark //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bookmark_create">bookmark_create<a href="#bookmark_create" class="hash-link" aria-label="Direct link to bookmark_create" title="Direct link to bookmark_create" translate="no">​</a></h3>
+<p>bookmark_create(filter_id, object_type, position: int = 0, client: str = &#x27;AmpacheAPI&#x27;, date=False)</p>
+<p>Create a placeholder for the current media that you can return to later.</p>
+<ul>
+<li class="">filter_id   = (integer) object_id</li>
+<li class="">object_type = (string) object_type (&#x27;song&#x27;, &#x27;video&#x27;, &#x27;podcast_episode&#x27;)</li>
+<li class="">position    = (integer) current track time in seconds</li>
+<li class="">client      = (string) Agent string. (Default: &#x27;AmpacheAPI&#x27;) //optional</li>
+<li class="">date        = (integer) update time (Default: UNIXTIME()) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bookmark_edit">bookmark_edit<a href="#bookmark_edit" class="hash-link" aria-label="Direct link to bookmark_edit" title="Direct link to bookmark_edit" translate="no">​</a></h3>
+<p>bookmark_edit(filter_id, object_type, position: int = 0, client: str = &#x27;AmpacheAPI&#x27;, date=False)</p>
+<p>Edit a placeholder for the current media that you can return to later.</p>
+<ul>
+<li class="">filter_id   = (integer) object_id</li>
+<li class="">object_type = (string) object_type (&#x27;song&#x27;, &#x27;video&#x27;, &#x27;podcast_episode&#x27;)</li>
+<li class="">position    = (integer) current track time in seconds</li>
+<li class="">client      = (string) Agent string. (Default: &#x27;AmpacheAPI&#x27;) //optional</li>
+<li class="">date        = (integer) update time (Default: UNIXTIME()) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="bookmark_delete">bookmark_delete<a href="#bookmark_delete" class="hash-link" aria-label="Direct link to bookmark_delete" title="Direct link to bookmark_delete" translate="no">​</a></h3>
+<p>bookmark_delete(filter_id: int, object_type=False)</p>
+<p>Delete an existing bookmark. (if it exists)</p>
+<ul>
+<li class="">filter_id   = (integer) object_id</li>
+<li class="">object_type = (string) object_type (&#x27;song&#x27;, &#x27;video&#x27;, &#x27;podcast_episode&#x27;)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deleted_songs">deleted_songs<a href="#deleted_songs" class="hash-link" aria-label="Direct link to deleted_songs" title="Direct link to deleted_songs" translate="no">​</a></h3>
+<p>deleted_songs(offset=0, limit=0)</p>
+<p>Returns deleted_song</p>
+<ul>
+<li class="">offset = (integer) //optional</li>
+<li class="">limit  = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deleted_podcast_episodes">deleted_podcast_episodes<a href="#deleted_podcast_episodes" class="hash-link" aria-label="Direct link to deleted_podcast_episodes" title="Direct link to deleted_podcast_episodes" translate="no">​</a></h3>
+<p>deleted_podcast_episodes(offset=0, limit=0)</p>
+<p>Returns deleted_podcast_episode</p>
+<ul>
+<li class="">offset = (integer) //optional</li>
+<li class="">limit  = (integer) //optional</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="deleted_videos">deleted_videos<a href="#deleted_videos" class="hash-link" aria-label="Direct link to deleted_videos" title="Direct link to deleted_videos" translate="no">​</a></h3>
+<p>deleted_videos(offset=0, limit=0)</p>
+<p>Returns deleted_video</p>
+<ul>
+<li class="">offset = (integer) //optional</li>
+<li class="">limit  = (integer) //optional</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="backward-compatible-function-names">BACKWARD COMPATIBLE FUNCTION NAMES<a href="#backward-compatible-function-names" class="hash-link" aria-label="Direct link to BACKWARD COMPATIBLE FUNCTION NAMES" title="Direct link to BACKWARD COMPATIBLE FUNCTION NAMES" translate="no">​</a></h2>
+<p>Renamed Ampache 4 functions that are not part of Ampache 5+</p>
+<ul>
+<li class="">tags        = genres</li>
+<li class="">tag         = genre</li>
+<li class="">tag_artists = genre_artists</li>
+<li class="">tag_albums  = genre_albums</li>
+<li class="">tag_songs   = genre_songs</li>
+<li class="">user_update = user_edit</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/api/python-client"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Python Client</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/api/api-changelog"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">API Changelog</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#ampache-class-api-object" class="table-of-contents__link toc-highlight">Ampache class API (object)</a></li><li><a href="#variables" class="table-of-contents__link toc-highlight">Variables</a></li><li><a href="#helper-functions" class="table-of-contents__link toc-highlight">HELPER FUNCTIONS</a><ul><li><a href="#set_format" class="table-of-contents__link toc-highlight">set_format</a></li><li><a href="#set_debug" class="table-of-contents__link toc-highlight">set_debug</a></li><li><a href="#set_debug_path" class="table-of-contents__link toc-highlight">set_debug_path</a></li><li><a href="#set_user" class="table-of-contents__link toc-highlight">set_user</a></li><li><a href="#set_key" class="table-of-contents__link toc-highlight">set_key</a></li><li><a href="#set_url" class="table-of-contents__link toc-highlight">set_url</a></li><li><a href="#set_config_path" class="table-of-contents__link toc-highlight">set_config_path</a></li><li><a href="#get_config" class="table-of-contents__link toc-highlight">get_config</a></li><li><a href="#save_config" class="table-of-contents__link toc-highlight">save_config</a></li><li><a href="#test_result" class="table-of-contents__link toc-highlight">test_result</a></li><li><a href="#return_data" class="table-of-contents__link toc-highlight">return_data</a></li><li><a href="#get_id_list" class="table-of-contents__link toc-highlight">get_id_list</a></li><li><a href="#get_object_list" class="table-of-contents__link toc-highlight">get_object_list</a></li><li><a href="#write_xml" class="table-of-contents__link toc-highlight">write_xml</a></li><li><a href="#get_message" class="table-of-contents__link toc-highlight">get_message</a></li><li><a href="#write_json" class="table-of-contents__link toc-highlight">write_json</a></li><li><a href="#encrypt_password" class="table-of-contents__link toc-highlight">encrypt_password</a></li><li><a href="#encrypt_string" class="table-of-contents__link toc-highlight">encrypt_string</a></li><li><a href="#fetch_url" class="table-of-contents__link toc-highlight">fetch_url</a></li></ul></li><li><a href="#api-functions" class="table-of-contents__link toc-highlight">API FUNCTIONS</a><ul><li><a href="#handshake" class="table-of-contents__link toc-highlight">handshake</a></li><li><a href="#ping" class="table-of-contents__link toc-highlight">ping</a></li><li><a href="#register" class="table-of-contents__link toc-highlight">register</a></li><li><a href="#lost_password" class="table-of-contents__link toc-highlight">lost_password</a></li><li><a href="#goodbye" class="table-of-contents__link toc-highlight">goodbye</a></li><li><a href="#url_to_song" class="table-of-contents__link toc-highlight">url_to_song</a></li><li><a href="#get_similar" class="table-of-contents__link toc-highlight">get_similar</a></li><li><a href="#list" class="table-of-contents__link toc-highlight">list</a></li><li><a href="#browse" class="table-of-contents__link toc-highlight">browse</a></li><li><a href="#get_indexes" class="table-of-contents__link toc-highlight">get_indexes</a></li><li><a href="#index" class="table-of-contents__link toc-highlight">index</a></li><li><a href="#folders" class="table-of-contents__link toc-highlight">folders</a></li><li><a href="#folder" class="table-of-contents__link toc-highlight">folder</a></li><li><a href="#artists" class="table-of-contents__link toc-highlight">artists</a></li><li><a href="#artist" class="table-of-contents__link toc-highlight">artist</a></li><li><a href="#artist_albums" class="table-of-contents__link toc-highlight">artist_albums</a></li><li><a href="#artist_songs" class="table-of-contents__link toc-highlight">artist_songs</a></li><li><a href="#albums" class="table-of-contents__link toc-highlight">albums</a></li><li><a href="#album" class="table-of-contents__link toc-highlight">album</a></li><li><a href="#album_songs" class="table-of-contents__link toc-highlight">album_songs</a></li><li><a href="#album_disks" class="table-of-contents__link toc-highlight">album_disks</a></li><li><a href="#album_disk" class="table-of-contents__link toc-highlight">album_disk</a></li><li><a href="#album_disk_songs" class="table-of-contents__link toc-highlight">album_disk_songs</a></li><li><a href="#genres" class="table-of-contents__link toc-highlight">genres</a></li><li><a href="#genre" class="table-of-contents__link toc-highlight">genre</a></li><li><a href="#genre_artists" class="table-of-contents__link toc-highlight">genre_artists</a></li><li><a href="#genre_albums" class="table-of-contents__link toc-highlight">genre_albums</a></li><li><a href="#genre_songs" class="table-of-contents__link toc-highlight">genre_songs</a></li><li><a href="#songs" class="table-of-contents__link toc-highlight">songs</a></li><li><a href="#song" class="table-of-contents__link toc-highlight">song</a></li><li><a href="#song_delete" class="table-of-contents__link toc-highlight">song_delete</a></li><li><a href="#song_tags" class="table-of-contents__link toc-highlight">song_tags</a></li><li><a href="#sonic_match" class="table-of-contents__link toc-highlight">sonic_match</a></li><li><a href="#playlists" class="table-of-contents__link toc-highlight">playlists</a></li><li><a href="#playlist" class="table-of-contents__link toc-highlight">playlist</a></li><li><a href="#playlist_songs" class="table-of-contents__link toc-highlight">playlist_songs</a></li><li><a href="#playlist_create" class="table-of-contents__link toc-highlight">playlist_create</a></li><li><a href="#playlist_edit" class="table-of-contents__link toc-highlight">playlist_edit</a></li><li><a href="#playlist_delete" class="table-of-contents__link toc-highlight">playlist_delete</a></li><li><a href="#playlist_add_song" class="table-of-contents__link toc-highlight">playlist_add_song</a></li><li><a href="#playlist_remove_song" class="table-of-contents__link toc-highlight">playlist_remove_song</a></li><li><a href="#playlist_add" class="table-of-contents__link toc-highlight">playlist_add</a></li><li><a href="#playlist_remove" class="table-of-contents__link toc-highlight">playlist_remove</a></li><li><a href="#playlist_hash" class="table-of-contents__link toc-highlight">playlist_hash</a></li><li><a href="#playlist_generate" class="table-of-contents__link toc-highlight">playlist_generate</a></li><li><a href="#smartlists" class="table-of-contents__link toc-highlight">smartlists</a></li><li><a href="#smartlist" class="table-of-contents__link toc-highlight">smartlist</a></li><li><a href="#smartlist_songs" class="table-of-contents__link toc-highlight">smartlist_songs</a></li><li><a href="#smartlist_delete" class="table-of-contents__link toc-highlight">smartlist_delete</a></li><li><a href="#smartlist_create" class="table-of-contents__link toc-highlight">smartlist_create</a></li><li><a href="#smartlist_edit" class="table-of-contents__link toc-highlight">smartlist_edit</a></li><li><a href="#user_playlists" class="table-of-contents__link toc-highlight">user_playlists</a></li><li><a href="#user_smartlists" class="table-of-contents__link toc-highlight">user_smartlists</a></li><li><a href="#playlist_folders" class="table-of-contents__link toc-highlight">playlist_folders</a></li><li><a href="#playlist_folder" class="table-of-contents__link toc-highlight">playlist_folder</a></li><li><a href="#playlist_folder_items" class="table-of-contents__link toc-highlight">playlist_folder_items</a></li><li><a href="#playlist_folder_create" class="table-of-contents__link toc-highlight">playlist_folder_create</a></li><li><a href="#playlist_folder_edit" class="table-of-contents__link toc-highlight">playlist_folder_edit</a></li><li><a href="#playlist_folder_delete" class="table-of-contents__link toc-highlight">playlist_folder_delete</a></li><li><a href="#playlist_folder_add" class="table-of-contents__link toc-highlight">playlist_folder_add</a></li><li><a href="#playlist_folder_remove" class="table-of-contents__link toc-highlight">playlist_folder_remove</a></li><li><a href="#collections" class="table-of-contents__link toc-highlight">collections</a></li><li><a href="#collection" class="table-of-contents__link toc-highlight">collection</a></li><li><a href="#collection_items" class="table-of-contents__link toc-highlight">collection_items</a></li><li><a href="#collection_create" class="table-of-contents__link toc-highlight">collection_create</a></li><li><a href="#collection_edit" class="table-of-contents__link toc-highlight">collection_edit</a></li><li><a href="#collection_delete" class="table-of-contents__link toc-highlight">collection_delete</a></li><li><a href="#collection_add" class="table-of-contents__link toc-highlight">collection_add</a></li><li><a href="#collection_remove" class="table-of-contents__link toc-highlight">collection_remove</a></li><li><a href="#play_queues" class="table-of-contents__link toc-highlight">play_queues</a></li><li><a href="#play_queue" class="table-of-contents__link toc-highlight">play_queue</a></li><li><a href="#play_queue_save" class="table-of-contents__link toc-highlight">play_queue_save</a></li><li><a href="#play_queue_edit" class="table-of-contents__link toc-highlight">play_queue_edit</a></li><li><a href="#play_queue_remove" class="table-of-contents__link toc-highlight">play_queue_remove</a></li><li><a href="#play_queue_delete" class="table-of-contents__link toc-highlight">play_queue_delete</a></li><li><a href="#shares" class="table-of-contents__link toc-highlight">shares</a></li><li><a href="#share" class="table-of-contents__link toc-highlight">share</a></li><li><a href="#share_create" class="table-of-contents__link toc-highlight">share_create</a></li><li><a href="#share_edit" class="table-of-contents__link toc-highlight">share_edit</a></li><li><a href="#share_delete" class="table-of-contents__link toc-highlight">share_delete</a></li><li><a href="#catalogs" class="table-of-contents__link toc-highlight">catalogs</a></li><li><a href="#catalog" class="table-of-contents__link toc-highlight">catalog</a></li><li><a href="#catalog_add" class="table-of-contents__link toc-highlight">catalog_add</a></li><li><a href="#catalog_create" class="table-of-contents__link toc-highlight">catalog_create</a></li><li><a href="#catalog_delete" class="table-of-contents__link toc-highlight">catalog_delete</a></li><li><a href="#catalog_action" class="table-of-contents__link toc-highlight">catalog_action</a></li><li><a href="#catalog_file" class="table-of-contents__link toc-highlight">catalog_file</a></li><li><a href="#catalog_folder" class="table-of-contents__link toc-highlight">catalog_folder</a></li><li><a href="#podcasts" class="table-of-contents__link toc-highlight">podcasts</a></li><li><a href="#podcast" class="table-of-contents__link toc-highlight">podcast</a></li><li><a href="#podcast_create" class="table-of-contents__link toc-highlight">podcast_create</a></li><li><a href="#podcast_edit" class="table-of-contents__link toc-highlight">podcast_edit</a></li><li><a href="#podcast_delete" class="table-of-contents__link toc-highlight">podcast_delete</a></li><li><a href="#podcast_episodes" class="table-of-contents__link toc-highlight">podcast_episodes</a></li><li><a href="#podcast_episode" class="table-of-contents__link toc-highlight">podcast_episode</a></li><li><a href="#podcast_episode_delete" class="table-of-contents__link toc-highlight">podcast_episode_delete</a></li><li><a href="#podcast_episode_update" class="table-of-contents__link toc-highlight">podcast_episode_update</a></li><li><a href="#update_podcast" class="table-of-contents__link toc-highlight">update_podcast</a></li><li><a href="#search_songs" class="table-of-contents__link toc-highlight">search_songs</a></li><li><a href="#advanced_search" class="table-of-contents__link toc-highlight">advanced_search</a></li><li><a href="#search" class="table-of-contents__link toc-highlight">search</a></li><li><a href="#search_group" class="table-of-contents__link toc-highlight">search_group</a></li><li><a href="#search_rules" class="table-of-contents__link toc-highlight">search_rules</a></li><li><a href="#videos" class="table-of-contents__link toc-highlight">videos</a></li><li><a href="#video" class="table-of-contents__link toc-highlight">video</a></li><li><a href="#localplay" class="table-of-contents__link toc-highlight">localplay</a></li><li><a href="#localplay_songs" class="table-of-contents__link toc-highlight">localplay_songs</a></li><li><a href="#democratic" class="table-of-contents__link toc-highlight">democratic</a></li><li><a href="#stats" class="table-of-contents__link toc-highlight">stats</a></li><li><a href="#now_playing" class="table-of-contents__link toc-highlight">now_playing</a></li><li><a href="#player" class="table-of-contents__link toc-highlight">player</a></li><li><a href="#users" class="table-of-contents__link toc-highlight">users</a></li><li><a href="#user" class="table-of-contents__link toc-highlight">user</a></li><li><a href="#followers" class="table-of-contents__link toc-highlight">followers</a></li><li><a href="#following" class="table-of-contents__link toc-highlight">following</a></li><li><a href="#toggle_follow" class="table-of-contents__link toc-highlight">toggle_follow</a></li><li><a href="#last_shouts" class="table-of-contents__link toc-highlight">last_shouts</a></li><li><a href="#rate" class="table-of-contents__link toc-highlight">rate</a></li><li><a href="#flag" class="table-of-contents__link toc-highlight">flag</a></li><li><a href="#record_play" class="table-of-contents__link toc-highlight">record_play</a></li><li><a href="#scrobble" class="table-of-contents__link toc-highlight">scrobble</a></li><li><a href="#timeline" class="table-of-contents__link toc-highlight">timeline</a></li><li><a href="#friends_timeline" class="table-of-contents__link toc-highlight">friends_timeline</a></li><li><a href="#update_from_tags" class="table-of-contents__link toc-highlight">update_from_tags</a></li><li><a href="#update_art" class="table-of-contents__link toc-highlight">update_art</a></li><li><a href="#update_artist_info" class="table-of-contents__link toc-highlight">update_artist_info</a></li><li><a href="#get_external_metadata" class="table-of-contents__link toc-highlight">get_external_metadata</a></li><li><a href="#get_lyrics" class="table-of-contents__link toc-highlight">get_lyrics</a></li><li><a href="#upload" class="table-of-contents__link toc-highlight">upload</a></li><li><a href="#stream" class="table-of-contents__link toc-highlight">stream</a></li><li><a href="#download" class="table-of-contents__link toc-highlight">download</a></li><li><a href="#random" class="table-of-contents__link toc-highlight">random</a></li><li><a href="#get_art" class="table-of-contents__link toc-highlight">get_art</a></li><li><a href="#user_create" class="table-of-contents__link toc-highlight">user_create</a></li><li><a href="#user_edit" class="table-of-contents__link toc-highlight">user_edit</a></li><li><a href="#user_delete" class="table-of-contents__link toc-highlight">user_delete</a></li><li><a href="#user_preferences" class="table-of-contents__link toc-highlight">user_preferences</a></li><li><a href="#user_preference" class="table-of-contents__link toc-highlight">user_preference</a></li><li><a href="#system_preferences" class="table-of-contents__link toc-highlight">system_preferences</a></li><li><a href="#system_preference" class="table-of-contents__link toc-highlight">system_preference</a></li><li><a href="#system_update" class="table-of-contents__link toc-highlight">system_update</a></li><li><a href="#preference_create" class="table-of-contents__link toc-highlight">preference_create</a></li><li><a href="#preference_edit" class="table-of-contents__link toc-highlight">preference_edit</a></li><li><a href="#preference_delete" class="table-of-contents__link toc-highlight">preference_delete</a></li><li><a href="#licenses" class="table-of-contents__link toc-highlight">licenses</a></li><li><a href="#license" class="table-of-contents__link toc-highlight">license</a></li><li><a href="#license_songs" class="table-of-contents__link toc-highlight">license_songs</a></li><li><a href="#live_streams" class="table-of-contents__link toc-highlight">live_streams</a></li><li><a href="#live_stream" class="table-of-contents__link toc-highlight">live_stream</a></li><li><a href="#live_stream_create" class="table-of-contents__link toc-highlight">live_stream_create</a></li><li><a href="#live_stream_edit" class="table-of-contents__link toc-highlight">live_stream_edit</a></li><li><a href="#live_stream_delete" class="table-of-contents__link toc-highlight">live_stream_delete</a></li><li><a href="#labels" class="table-of-contents__link toc-highlight">labels</a></li><li><a href="#label" class="table-of-contents__link toc-highlight">label</a></li><li><a href="#label_artists" class="table-of-contents__link toc-highlight">label_artists</a></li><li><a href="#get_bookmark" class="table-of-contents__link toc-highlight">get_bookmark</a></li><li><a href="#bookmarks" class="table-of-contents__link toc-highlight">bookmarks</a></li><li><a href="#bookmark" class="table-of-contents__link toc-highlight">bookmark</a></li><li><a href="#bookmark_create" class="table-of-contents__link toc-highlight">bookmark_create</a></li><li><a href="#bookmark_edit" class="table-of-contents__link toc-highlight">bookmark_edit</a></li><li><a href="#bookmark_delete" class="table-of-contents__link toc-highlight">bookmark_delete</a></li><li><a href="#deleted_songs" class="table-of-contents__link toc-highlight">deleted_songs</a></li><li><a href="#deleted_podcast_episodes" class="table-of-contents__link toc-highlight">deleted_podcast_episodes</a></li><li><a href="#deleted_videos" class="table-of-contents__link toc-highlight">deleted_videos</a></li></ul></li><li><a href="#backward-compatible-function-names" class="table-of-contents__link toc-highlight">BACKWARD COMPATIBLE FUNCTION NAMES</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__links text--center"><div class="footer__links"><a href="https://github.com/ampache/ampache.org-docs" target="_blank" rel="noopener noreferrer" class="footer__link-item">Website Repo<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://ampache.org/old" target="_blank" rel="noopener noreferrer" class="footer__link-item">Old Site<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://github.com/ampache/ampache" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://hub.docker.com/repository/docker/ampache/ampache" target="_blank" rel="noopener noreferrer" class="footer__link-item">Docker Hub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://twitter.com/ampache" target="_blank" rel="noopener noreferrer" class="footer__link-item">Twitter<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://fosstodon.org/@ampache" target="_blank" rel="noopener noreferrer" class="footer__link-item">Mastodon<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://bsky.app/profile/ampache.bsky.social" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bluesky<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://t.me/ampache" target="_blank" rel="noopener noreferrer" class="footer__link-item">Telegram<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://www.reddit.com/r/ampache" target="_blank" rel="noopener noreferrer" class="footer__link-item">r/ampache<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2001 - 2026 Ampache.org</div></div></div></footer></div>
+</body>
+</html>

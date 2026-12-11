@@ -5423,6 +5423,12 @@
       "PlaylistFolderItemsResponse": {
         "type": "object",
         "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "md5": {
+            "type": "string"
+          },
           "playlist_folder": {
             "type": "object",
             "properties": {
@@ -5468,6 +5474,8 @@
           }
         },
         "required": [
+          "total_count",
+          "md5",
           "playlist_folder"
         ],
         "additionalProperties": true
@@ -5857,37 +5865,385 @@
         ],
         "additionalProperties": true
       },
-      "CollectionResponse": {
+      "SmartlistsRequest": {
         "type": "object",
         "properties": {
-          "collection": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CollectionObject"
-            }
+          "name": {
+            "type": "string",
+            "description": "Smartlist name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Visibility; default private"
+          },
+          "operator": {
+            "enum": [
+              "and",
+              "or"
+            ],
+            "type": "string",
+            "description": "and, or (whether to match one rule or all)"
+          },
+          "random": {
+            "type": "integer",
+            "description": "0, 1 (random order of results)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return"
+          },
+          "rule_1": {
+            "type": "string",
+            "description": "Rule field/key for rule 1"
+          },
+          "rule_1_operator": {
+            "type": "string",
+            "description": "Operator for rule 1"
+          },
+          "rule_1_input": {
+            "type": "string",
+            "description": "Input value for rule 1"
+          },
+          "rule_1_group": {
+            "type": "integer",
+            "description": "Group id for rule 1, to combine it under a group_<id>_operator"
+          },
+          "group_1_operator": {
+            "enum": [
+              "and",
+              "or"
+            ],
+            "type": "string",
+            "description": "and, or (operator joining the rules assigned to group 1)"
           }
         },
         "required": [
-          "collection"
+          "operator",
+          "rule_1",
+          "rule_1_input",
+          "rule_1_operator"
         ],
-        "additionalProperties": true,
-        "description": "A single item, as a one-element list under `collection`. Other types return a single object; this becomes one in API9."
+        "additionalProperties": true
       },
-      "PlaylistFolderResponse": {
+      "SmartlistCreateRequest": {
         "type": "object",
         "properties": {
-          "playlist_folder": {
+          "name": {
+            "type": "string",
+            "description": "Smartlist name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Visibility; default private"
+          },
+          "operator": {
+            "enum": [
+              "and",
+              "or"
+            ],
+            "type": "string",
+            "description": "and, or (whether to match one rule or all)"
+          },
+          "random": {
+            "type": "integer",
+            "description": "0, 1 (random order of results)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return"
+          },
+          "rule_1": {
+            "type": "string",
+            "description": "Rule field/key for rule 1"
+          },
+          "rule_1_operator": {
+            "type": "string",
+            "description": "Operator for rule 1"
+          },
+          "rule_1_input": {
+            "type": "string",
+            "description": "Input value for rule 1"
+          },
+          "rule_1_group": {
+            "type": "integer",
+            "description": "Group id for rule 1, to combine it under a group_<id>_operator"
+          },
+          "group_1_operator": {
+            "enum": [
+              "and",
+              "or"
+            ],
+            "type": "string",
+            "description": "and, or (operator joining the rules assigned to group 1)"
+          }
+        },
+        "required": [
+          "operator",
+          "rule_1",
+          "rule_1_input",
+          "rule_1_operator"
+        ],
+        "additionalProperties": true
+      },
+      "SmartlistEditRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Smartlist name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "Visibility; default private"
+          },
+          "operator": {
+            "enum": [
+              "and",
+              "or"
+            ],
+            "type": "string",
+            "description": "and, or (whether to match one rule or all)"
+          },
+          "random": {
+            "type": "integer",
+            "description": "0, 1 (random order of results)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return"
+          },
+          "rule_1": {
+            "type": "string",
+            "description": "Rule field/key for rule 1"
+          },
+          "rule_1_operator": {
+            "type": "string",
+            "description": "Operator for rule 1"
+          },
+          "rule_1_input": {
+            "type": "string",
+            "description": "Input value for rule 1"
+          },
+          "rule_1_group": {
+            "type": "integer",
+            "description": "Group id for rule 1, to combine it under a group_<id>_operator"
+          },
+          "group_1_operator": {
+            "enum": [
+              "and",
+              "or"
+            ],
+            "type": "string",
+            "description": "and, or (operator joining the rules assigned to group 1)"
+          }
+        },
+        "required": [
+          "operator",
+          "rule_1",
+          "rule_1_input",
+          "rule_1_operator"
+        ],
+        "additionalProperties": true
+      },
+      "UpdatePodcastRequest": {
+        "type": "object",
+        "properties": {
+          "download": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "Omitted keeps the configured download limit. 0 refreshes the feed only. 1 also downloads every pending episode, ignoring the limit."
+          }
+        },
+        "additionalProperties": true
+      },
+      "PlayQueueObject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "time": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "integer"
+          },
+          "current_track": {
+            "type": "integer"
+          },
+          "current_time": {
+            "type": "integer"
+          },
+          "contents": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PlaylistFolderObject"
+              "type": "object",
+              "properties": {
+                "track": {
+                  "type": "integer"
+                },
+                "object_type": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "current": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "track",
+                "object_type",
+                "id",
+                "current"
+              ],
+              "additionalProperties": true
             }
           }
         },
         "required": [
-          "playlist_folder"
+          "id",
+          "client",
+          "name",
+          "time",
+          "items"
         ],
-        "additionalProperties": true,
-        "description": "A single item, as a one-element list under `playlist_folder`. Other types return a single object; this becomes one in API9."
+        "additionalProperties": true
+      },
+      "PlayQueuesResponse": {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "md5": {
+            "type": "string"
+          },
+          "play_queue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayQueueObject"
+            }
+          }
+        },
+        "required": [
+          "total_count",
+          "md5",
+          "play_queue"
+        ],
+        "additionalProperties": true
+      },
+      "PlayQueuesRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "display name of the queue"
+          },
+          "current": {
+            "type": "integer",
+            "description": "1-based position of the item to resume"
+          },
+          "position": {
+            "type": "integer",
+            "description": "seconds played of the current item, 65535 at most"
+          }
+        },
+        "additionalProperties": true
+      },
+      "PlayQueuesItemsRequest": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "integer",
+            "description": "1-based position of the item to remove"
+          }
+        },
+        "required": [
+          "track"
+        ],
+        "additionalProperties": true
+      },
+      "PlayQueueSaveRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "comma separated object ids, or `object_type:object_id` pairs; empty clears the queue"
+          },
+          "type": {
+            "type": "string",
+            "description": "object type of ids written without one (song, podcast_episode, video, live_stream); default song"
+          },
+          "client": {
+            "type": "string",
+            "description": "Client/agent name recorded with the request."
+          },
+          "name": {
+            "type": "string",
+            "description": "display name of the queue"
+          },
+          "current": {
+            "type": "integer",
+            "description": "1-based position of the item being played"
+          },
+          "position": {
+            "type": "integer",
+            "description": "seconds played of the current item, 65535 at most"
+          }
+        },
+        "additionalProperties": true
+      },
+      "PlayQueueEditRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "display name of the queue"
+          },
+          "current": {
+            "type": "integer",
+            "description": "1-based position of the item to resume"
+          },
+          "position": {
+            "type": "integer",
+            "description": "seconds played of the current item, 65535 at most"
+          }
+        },
+        "additionalProperties": true
+      },
+      "PlayQueueRemoveRequest": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "integer",
+            "description": "1-based position of the item to remove"
+          }
+        },
+        "additionalProperties": true
       }
     },
     "responses": {
@@ -6521,6 +6877,12 @@
     "DELETE /collections/{collection_id}": "action=collection_delete&filter={collection_id}",
     "DELETE /collections/{collection_id}/items": "action=collection_remove&filter={collection_id}",
     "DELETE /live-streams/{live_stream_id}": "action=live_stream_delete&filter={live_stream_id}",
+    "DELETE /play-queues/{play_queue_id}": "action=play_queue_delete&filter={play_queue_id}",
+    "DELETE /play-queues/{play_queue_id}/items": "action=play_queue_remove&filter={play_queue_id}",
+    "GET /play-queues": "action=play_queues",
+    "GET /play-queues/{play_queue_id}": "action=play_queue&filter={play_queue_id}",
+    "PATCH /play-queues/{play_queue_id}": "action=play_queue_edit&filter={play_queue_id}",
+    "PUT /play-queues": "action=play_queue_save",
     "DELETE /playlist-folders/{playlist_folder_id}": "action=playlist_folder_delete&filter={playlist_folder_id}",
     "DELETE /playlist-folders/{playlist_folder_id}/items": "action=playlist_folder_remove&filter={playlist_folder_id}",
     "DELETE /playlists/{playlist_id}": "action=playlist_delete&filter={playlist_id}",
@@ -6679,6 +7041,7 @@
     "PATCH /live-streams/{live_stream_id}": "action=live_stream_edit&filter={live_stream_id}",
     "PATCH /playlist-folders/{playlist_folder_id}": "action=playlist_folder_edit&filter={playlist_folder_id}",
     "PATCH /playlists/{playlist_id}": "action=playlist_edit&filter={playlist_id}",
+    "PATCH /smartlists/{smartlist_id}": "action=smartlist_edit&filter={smartlist_id}",
     "PATCH /podcast-episodes/{episode_id}/bookmark": "action=bookmark_edit&filter={episode_id}&type=podcast_episode",
     "PATCH /podcasts/{podcast_id}": "action=podcast_edit&filter={podcast_id}",
     "PATCH /preferences/{preference_name}": "action=preference_edit&filter={preference_name}",
@@ -6765,6 +7128,7 @@
     "PUT /playlist-folders": "action=playlist_folder_create",
     "PUT /playlist-folders/{playlist_folder_id}/items": "action=playlist_folder_add&filter={playlist_folder_id}",
     "PUT /playlists": "action=playlist_create",
+    "PUT /smartlists": "action=smartlist_create",
     "PUT /podcast-episodes/{episode_id}/bookmark": "action=bookmark_create&filter={episode_id}&type=podcast_episode",
     "PUT /podcasts": "action=podcast_create",
     "PUT /preferences": "action=preference_create",
@@ -6773,7 +7137,8 @@
     "PUT /users": "action=user_create",
     "PUT /videos/{video_id}/bookmark": "action=bookmark_create&filter={video_id}&type=video",
     "POST /quickconnect/initiate": "action=quickconnect_initiate",
-    "POST /quickconnect/status": "action=quickconnect_status"
+    "POST /quickconnect/status": "action=quickconnect_status",
+    "POST /podcast-episodes/{episode_id}/sync": "action=podcast_episode_update&filter={episode_id}"
   },
   "paths": {
     "/album-disks/search": {
@@ -10783,6 +11148,12 @@
               ],
               "type": "integer"
             }
+          },
+          {
+            "$ref": "#/components/parameters/Offset"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
           }
         ],
         "responses": {
@@ -13314,7 +13685,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CollectionResponse"
+                  "$ref": "#/components/schemas/CollectionObject"
                 }
               }
             },
@@ -13419,7 +13790,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CollectionResponse"
+                  "$ref": "#/components/schemas/CollectionObject"
                 }
               }
             },
@@ -13518,7 +13889,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CollectionResponse"
+                  "$ref": "#/components/schemas/CollectionObject"
                 }
               }
             },
@@ -21753,7 +22124,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistFolderResponse"
+                  "$ref": "#/components/schemas/PlaylistFolderObject"
                 }
               }
             },
@@ -21860,7 +22231,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistFolderResponse"
+                  "$ref": "#/components/schemas/PlaylistFolderObject"
                 }
               }
             },
@@ -21953,7 +22324,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistFolderResponse"
+                  "$ref": "#/components/schemas/PlaylistFolderObject"
                 }
               }
             },
@@ -81271,6 +81642,48 @@
         "description": "Streams a given media file. Takes the file id in parameter with optional max bit rate, file format, time offset, size and estimate content length option."
       }
     },
+    "/podcast-episodes/{episode_id}/sync": {
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EpisodeId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PodcastEpisodeObject"
+                }
+              }
+            },
+            "description": "The podcast episode, with its file downloaded"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "Download a podcast episode",
+        "tags": [
+          "Podcasts"
+        ],
+        "operationId": "podcastEpisodeUpdateSync",
+        "description": "Download the file of a pending or skipped podcast episode, ignoring the configured download limit. An episode that already has its file is returned unchanged."
+      }
+    },
     "/podcasts": {
       "get": {
         "parameters": [
@@ -82045,7 +82458,7 @@
           }
         },
         "operationId": "podcastEdit",
-        "description": "Update the description and/or expiration date for an existing podcast. Takes the podcast id to update with optional description and expires parameters."
+        "description": "Update the details of an existing podcast. Takes the podcast id in filter; feed, title, website, description, generator and copyright are optional and keep their current value when omitted."
       }
     },
     "/podcasts/{podcast_id}/art": {
@@ -82679,6 +83092,19 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/PodcastId"
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "description": "Omitted keeps the configured download limit. 0 refreshes the feed only. 1 also downloads every pending episode, ignoring the limit.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
           }
         ],
         "responses": {
@@ -82718,7 +83144,23 @@
           "Podcasts"
         ],
         "operationId": "updatePodcastSync",
-        "description": "Sync and download new podcast episodes"
+        "description": "Sync and download new podcast episodes",
+        "requestBody": {
+          "required": false,
+          "description": "Parameters may be sent here instead of in the query string; body values win on conflict. Values listed as required must be supplied by one transport or the other.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePodcastRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePodcastRequest"
+              }
+            }
+          }
+        }
       }
     },
     "/preferences": {
@@ -90466,6 +90908,108 @@
         ],
         "operationId": "smartlists",
         "description": "This returns smartlists based on the specified filter"
+      },
+      "put": {
+        "summary": "Create a smartlist",
+        "description": "Saves song search rules as a smartlist and returns it. A name you already use, or any invalid rule, is a Bad Request and nothing is saved.",
+        "operationId": "smartlistCreate",
+        "tags": [
+          "Playlists"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Smartlist name"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public",
+                "private"
+              ]
+            },
+            "description": "Visibility; default private"
+          },
+          {
+            "$ref": "#/components/parameters/Operator"
+          },
+          {
+            "in": "query",
+            "name": "random",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "0, 1 (random order of results)"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1Operator"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1Input"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1Group"
+          },
+          {
+            "$ref": "#/components/parameters/Group1Operator"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistObject"
+                }
+              }
+            },
+            "description": "Smartlist created"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "description": "Parameters may be sent here instead of in the query string; body values win on conflict. Values listed as required must be supplied by one transport or the other.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartlistCreateRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartlistCreateRequest"
+              }
+            }
+          }
+        }
       }
     },
     "/smartlists/{smartlist_id}": {
@@ -90600,6 +91144,114 @@
         ],
         "operationId": "smartlist",
         "description": "This returns a single smartlist"
+      },
+      "patch": {
+        "summary": "Edit a smartlist",
+        "description": "Changes a smartlist's details and returns it. Sending any rule_N replaces every rule, so send the whole set. Nothing is changed when any value is invalid.",
+        "operationId": "smartlistEdit",
+        "tags": [
+          "Playlists"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SmartlistId"
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Smartlist name"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public",
+                "private"
+              ]
+            },
+            "description": "Visibility; default private"
+          },
+          {
+            "$ref": "#/components/parameters/Operator"
+          },
+          {
+            "in": "query",
+            "name": "random",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "0, 1 (random order of results)"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1Operator"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1Input"
+          },
+          {
+            "$ref": "#/components/parameters/Rule1Group"
+          },
+          {
+            "$ref": "#/components/parameters/Group1Operator"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistObject"
+                }
+              }
+            },
+            "description": "Smartlist changed"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "description": "Parameters may be sent here instead of in the query string; body values win on conflict. Values listed as required must be supplied by one transport or the other.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartlistEditRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartlistEditRequest"
+              }
+            }
+          }
+        }
       }
     },
     "/smartlists/{smartlist_id}/art": {
@@ -99898,6 +100550,402 @@
           }
         },
         "operationId": "quickconnectStatus"
+      }
+    },
+    "/play-queues": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Offset"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Play queues list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayQueuesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "List saved play queues",
+        "tags": [
+          "Play Queues"
+        ],
+        "description": "Every play queue the user has saved, newest first, without their contents. A client saves a queue with `play_queue_save` and any client can read it back to continue where it stopped.",
+        "operationId": "playQueues"
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "comma separated object ids, or `object_type:object_id` pairs; empty clears the queue"
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "object type of ids written without one (song, podcast_episode, video, live_stream); default song"
+          },
+          {
+            "$ref": "#/components/parameters/Client"
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "display name of the queue"
+          },
+          {
+            "in": "query",
+            "name": "current",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1-based position of the item being played"
+          },
+          {
+            "in": "query",
+            "name": "position",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "seconds played of the current item, 65535 at most"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The queue that was saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayQueueObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "Save a play queue",
+        "tags": [
+          "Play Queues"
+        ],
+        "description": "Saves the queue a client is playing, replacing the queue that client saved before; an empty `id` clears it. A queue keeps its name unless `name` is sent.",
+        "operationId": "playQueueSave",
+        "requestBody": {
+          "required": false,
+          "description": "Parameters may be sent here instead of in the query string; body values win on conflict. Values listed as required must be supplied by one transport or the other.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayQueueSaveRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayQueueSaveRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/play-queues/{play_queue_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "play_queue_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "name of the queue, normally the client that saved it"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A single play queue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayQueueObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "Get a play queue",
+        "tags": [
+          "Play Queues"
+        ],
+        "description": "One saved queue in play order, with the item and second to resume from.",
+        "operationId": "playQueue"
+      },
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "play_queue_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "name of the queue, normally the client that saved it"
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "display name of the queue"
+          },
+          {
+            "in": "query",
+            "name": "current",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1-based position of the item to resume"
+          },
+          {
+            "in": "query",
+            "name": "position",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "seconds played of the current item, 65535 at most"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The queue that was edited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayQueueObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "Edit a play queue",
+        "tags": [
+          "Play Queues"
+        ],
+        "description": "Rename a saved queue, or change the item and second it resumes from. An empty `name` removes the name.",
+        "operationId": "playQueueEdit",
+        "requestBody": {
+          "required": false,
+          "description": "Parameters may be sent here instead of in the query string; body values win on conflict. Values listed as required must be supplied by one transport or the other.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayQueueEditRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayQueueEditRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "play_queue_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "name of the queue, normally the client that saved it"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deletion confirmation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "Delete a play queue",
+        "tags": [
+          "Play Queues"
+        ],
+        "description": "Deletes a saved queue. The objects in it are untouched.",
+        "operationId": "playQueueDelete"
+      }
+    },
+    "/play-queues/{play_queue_id}/items": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "play_queue_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "name of the queue, normally the client that saved it"
+          },
+          {
+            "in": "query",
+            "name": "track",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1-based position of the item to remove"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The queue after the removal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayQueueObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundErrorResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        },
+        "summary": "Remove an item from a play queue",
+        "tags": [
+          "Play Queues"
+        ],
+        "description": "Removes the item at a position and the items after it move up by one. Removing the last item deletes the queue and answers with a success message.",
+        "operationId": "playQueueRemoveItems",
+        "requestBody": {
+          "required": false,
+          "description": "Parameters may be sent here instead of in the query string; body values win on conflict. Values listed as required must be supplied by one transport or the other.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayQueueRemoveRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayQueueRemoveRequest"
+              }
+            }
+          }
+        }
       }
     }
   }
