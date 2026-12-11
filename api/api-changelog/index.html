@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">API Changelog | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/api-changelog"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="API Changelog | Ampache"><meta data-rh="true" name="description" content="API Changelog"><meta data-rh="true" property="og:description" content="API Changelog"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/api-changelog"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-changelog" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-changelog" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"},{"@type":"ListItem","position":2,"name":"API Changelog","item":"https://ampache.org/api/api-changelog"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.a3ce9ff4.js" defer="defer"></script>
-<script src="/assets/js/main.5aad8f69.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.10e08c65.js" defer="defer"></script>
+<script src="/assets/js/main.14bfa1d8.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -40,6 +40,43 @@
 <p><code>update_podcast</code> (API8)</p>
 <ul>
 <li class="">Optional <code>download</code>: <code>0</code> refreshes the feed only, <code>1</code> also downloads every pending episode</li>
+</ul>
+</li>
+<li class="">
+<p>Existing objects return more of their own properties (API6 and API8)</p>
+<ul>
+<li class=""><code>playlist</code>: <code>creation_date</code></li>
+<li class=""><code>song</code>: <code>addition_time</code>, <code>update_time</code>, <code>skipcount</code></li>
+<li class=""><code>album</code>: <code>addition_time</code>, <code>playcount</code>, <code>skipcount</code>, <code>original_year</code>, <code>release_status</code>, <code>barcode</code>, <code>catalog_number</code>, <code>version</code></li>
+<li class=""><code>artist</code>: <code>addition_time</code>, <code>last_update</code>, <code>playcount</code>, <code>skipcount</code></li>
+<li class=""><code>podcast_episode</code>: <code>addition_time</code>, <code>update_time</code>, <code>guid</code>, <code>skipcount</code></li>
+<li class=""><code>video</code>: <code>addition_time</code>, <code>update_time</code>, <code>release_date</code>, <code>skipcount</code></li>
+<li class=""><code>label</code>: <code>creation_date</code>, <code>mbid</code>, <code>country</code>, <code>active</code></li>
+<li class=""><code>podcast</code>: <code>episodecount</code>, <code>playcount</code>, <code>skipcount</code></li>
+</ul>
+</li>
+<li class="">
+<p>Existing objects return more of their own properties (API8)</p>
+<ul>
+<li class=""><code>album</code>: <code>last_played</code></li>
+<li class=""><code>album_disk</code>: <code>addition_time</code>, <code>playcount</code>, <code>skipcount</code>, <code>original_year</code>, <code>release_status</code>, <code>barcode</code>, <code>catalog_number</code>, <code>version</code></li>
+<li class=""><code>collection</code>, <code>playlist_folder</code>: <code>creation_date</code>, <code>last_update</code></li>
+</ul>
+</li>
+<li class="">
+<p>Browse sorts (API6 and API8)</p>
+<ul>
+<li class=""><code>playlist</code>: <code>creation_date</code> (alias of <code>date</code>)</li>
+<li class=""><code>album</code>, <code>artist</code>: <code>total_skip</code></li>
+<li class=""><code>podcast</code>: <code>total_skip</code></li>
+<li class=""><code>artist</code>: <code>last_update</code></li>
+</ul>
+</li>
+<li class="">
+<p>Browse sorts (API8)</p>
+<ul>
+<li class=""><code>album_disk</code>: <code>total_skip</code></li>
+<li class=""><code>collection</code>: <code>creation_date</code> (alias of <code>date</code>)</li>
 </ul>
 </li>
 </ul>
@@ -2083,7 +2120,7 @@ API3</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-561">API 5.6.1<a href="#api-561" class="hash-link" aria-label="Direct link to API 5.6.1" title="Direct link to API 5.6.1" translate="no">​</a></h2>
 <p><strong>NOTE</strong> NO CHANGE</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-560">API 5.6.0<a href="#api-560" class="hash-link" aria-label="Direct link to API 5.6.0" title="Direct link to API 5.6.0" translate="no"> ​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-560">API 5.6.0<a href="#api-560" class="hash-link" aria-label="Direct link to API 5.6.0" title="Direct link to API 5.6.0" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed-560000">Fixed (560000)<a href="#fixed-560000" class="hash-link" aria-label="Direct link to Fixed (560000)" title="Direct link to Fixed (560000)" translate="no">​</a></h3>
 <ul>
 <li class="">ALL<!-- -->
@@ -2332,7 +2369,7 @@ API3</li>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-520">API 5.2.0<a href="#api-520" class="hash-link" aria-label="Direct link to API 5.2.0" title="Direct link to API 5.2.0" translate="no">​</a></h2>
 <p>Check out the docs for multi API support at ampache.org (<code>https://ampache.org/api</code>)</p>
 <p><strong>note</strong> JSON didn&#x27;t exist for API3 so all json requests from API3 calls will revert to API5</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="added-520000">Added (520000)<a href="#added-520000" class="hash-link" aria-label="Direct link to Added (520000)" title="Direct link to Added (520000)" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="added-520000">Added (520000)<a href="#added-520000" class="hash-link" aria-label="Direct link to Added (520000)" title="Direct link to Added (520000)" translate="no">  ​</a></h3>
 <ul>
 <li class="">Support for API3, API4 and API5 responses including PHP8 support (keeps original tag calls)</li>
 <li class="">API5<!-- -->
