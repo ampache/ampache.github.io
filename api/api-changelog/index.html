@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">API Changelog | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/api-changelog"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="API Changelog | Ampache"><meta data-rh="true" name="description" content="API Changelog"><meta data-rh="true" property="og:description" content="API Changelog"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/api-changelog"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-changelog" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-changelog" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"},{"@type":"ListItem","position":2,"name":"API Changelog","item":"https://ampache.org/api/api-changelog"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.07341ecb.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.10e08c65.js" defer="defer"></script>
 <script src="/assets/js/main.14bfa1d8.js" defer="defer"></script>
 </head>
 <body>
@@ -14,75 +14,36 @@
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo/ampache-logo.png" alt="Ampache Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo/ampache-logo.png" alt="Ampache Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Ampache</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a class="navbar__item navbar__link" href="/demo">Demo</a><a class="navbar__item navbar__link" href="/donate">Donate</a><a class="navbar__item navbar__link" href="/docker">Docker</a><a class="navbar__item navbar__link" href="/download">Download</a><a class="navbar__item navbar__link" href="/docs">Wiki</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/api">API</a><a class="navbar__item navbar__link navbar-links" href="/links">Links</a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--active" href="/api/"><span class="categoryLinkLabel_W154">API</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-standards"><span class="linkLabel_WmDU">Standards</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rest/"><span class="linkLabel_WmDU">REST API</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-xml-methods"><span class="linkLabel_WmDU">API XML Methods</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-json-methods"><span class="linkLabel_WmDU">API JSON Methods</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a href="https://ampache.org/rest/swagger/" target="_blank" rel="noopener noreferrer" class="menu__link menuExternalLink_NmtK" tabindex="0"><span class="linkLabel_WmDU">Swagger API Spec</span><svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-errors"><span class="linkLabel_WmDU">Errors</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-examples"><span class="linkLabel_WmDU">API Examples</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/python-client"><span class="categoryLinkLabel_W154">Python Client</span></a><button aria-label="Expand sidebar category &#x27;Python Client&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/api/api-changelog"><span class="linkLabel_WmDU">API Changelog</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/configuration/acl"><span class="linkLabel_WmDU">Access Control Lists</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/api-media-methods"><span class="linkLabel_WmDU">Media Methods</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-browse"><span class="categoryLinkLabel_W154">Browse Methods</span></a><button aria-label="Expand sidebar category &#x27;Browse Methods&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-advanced-search"><span class="categoryLinkLabel_W154">Advanced Search</span></a><button aria-label="Expand sidebar category &#x27;Advanced Search&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/api/subsonic"><span class="linkLabel_WmDU">Subsonic API</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 sidebar-section-item"><div class="sidebar-section">Older versions</div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-6/"><span class="categoryLinkLabel_W154">API6</span></a><button aria-label="Expand sidebar category &#x27;API6&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-5/"><span class="categoryLinkLabel_W154">API5</span></a><button aria-label="Expand sidebar category &#x27;API5&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-4/"><span class="categoryLinkLabel_W154">API4</span></a><button aria-label="Expand sidebar category &#x27;API4&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/api/api-3/"><span class="categoryLinkLabel_W154">API3</span></a><button aria-label="Expand sidebar category &#x27;API3&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/api/"><span>API</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">API Changelog</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>API Changelog</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-860">API 8.6.0<a href="#api-860" class="hash-link" aria-label="Direct link to API 8.6.0" title="Direct link to API 8.6.0" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="added-860000">Added (860000)<a href="#added-860000" class="hash-link" aria-label="Direct link to Added (860000)" title="Direct link to Added (860000)" translate="no">​</a></h3>
 <ul>
-<li class=""><code>index</code> (API8)<!-- -->
-<ul>
-<li class="">The JSON response carries <code>total_count</code> and <code>md5</code> beside the ids, as the XML already did</li>
-</ul>
-</li>
-<li class=""><code>user_create</code> (API8)<!-- -->
-<ul>
-<li class="">Returns the new user object, with the full account details, instead of a success message</li>
-</ul>
-</li>
-<li class=""><code>search_group</code> (API8)<!-- -->
-<ul>
-<li class="">XML adds <code>album_artist</code>, <code>song_artist</code>, <code>genre</code>, <code>label</code> and <code>user</code>, and returns full objects, as JSON does</li>
-</ul>
-</li>
-<li class="">Lists (API8)<!-- -->
-<ul>
-<li class=""><code>users</code>, <code>following</code>, <code>timeline</code>, <code>friends_timeline</code>, <code>last_shouts</code> and <code>now_playing</code> carry <code>total_count</code> and <code>md5</code></li>
-<li class=""><code>democratic</code>, <code>user_preferences</code> and <code>system_preferences</code> carry them too, and an empty list does as well</li>
-</ul>
-</li>
-<li class=""><code>followers</code>, <code>following</code> (API8)<!-- -->
-<ul>
-<li class=""><code>following</code> accepts <code>offset</code>, <code>limit</code>, <code>cond</code> and <code>sort</code>, as <code>followers</code> does</li>
-<li class="">Both take every user filter and sort, plus <code>follow_date</code>; <code>user</code> browse gains <code>follower_of</code> and <code>followed_by</code></li>
-<li class="">Non-admins no longer see disabled accounts, and their <code>access</code> and <code>disabled</code> conditions are ignored</li>
-</ul>
-</li>
-<li class=""><code>api_force_version</code> preference (ALL)<!-- -->
-<ul>
-<li class=""><code>Block API access</code> refuses every API request from an account, for users who don&#x27;t need the API</li>
-</ul>
-</li>
-<li class=""><code>play_queue_save</code>, <code>play_queue</code>, <code>play_queues</code>, <code>play_queue_edit</code>, <code>play_queue_remove</code>, <code>play_queue_delete</code> (API8)<!-- -->
+<li class="">
+<p><code>play_queue_save</code>, <code>play_queue</code>, <code>play_queues</code>, <code>play_queue_edit</code>, <code>play_queue_remove</code>, <code>play_queue_delete</code> (API8)</p>
 <ul>
 <li class="">Save the queue a client is playing with its current item and second, and restore it from any client, as Subsonic <code>savePlayQueue</code> does</li>
 <li class="">A queue can be named and held per client, with no limit on its size</li>
 <li class="">REST: <code>/play-queues</code>, <code>/play-queues/{play_queue_id}</code> and <code>/play-queues/{play_queue_id}/items</code></li>
-<li class="">Every queue has a numeric <code>id</code>; <code>filter</code> takes it, or the name of the client that saved the queue</li>
 </ul>
 </li>
-<li class=""><code>smartlist_create</code>, <code>smartlist_edit</code> (API8)<!-- -->
+<li class="">
+<p><code>smartlist_create</code>, <code>smartlist_edit</code> (API8)</p>
 <ul>
 <li class="">Save song search rules as a smartlist, or change one; an invalid rule or a name you already use is refused and nothing is saved</li>
 <li class="">REST: <code>PUT /smartlists</code> and <code>PATCH /smartlists/{smartlist_id}</code></li>
 </ul>
 </li>
-<li class=""><code>podcast_episode_update</code> (API8)<!-- -->
+<li class="">
+<p><code>podcast_episode_update</code> (API8)</p>
 <ul>
 <li class="">Download one podcast episode, whatever its state; the episode is returned once its file exists</li>
 <li class="">REST: <code>POST /podcast-episodes/{episode_id}/sync</code></li>
 </ul>
 </li>
-<li class=""><code>update_podcast</code> (API8)<!-- -->
+<li class="">
+<p><code>update_podcast</code> (API8)</p>
 <ul>
 <li class="">Optional <code>download</code>: <code>0</code> refreshes the feed only, <code>1</code> also downloads every pending episode</li>
 </ul>
 </li>
-<li class=""><code>label</code>, <code>live_stream</code> objects (API6 and API8)<!-- -->
-<ul>
-<li class="">Return <code>art</code> and <code>has_art</code>, as albums and artists do</li>
-</ul>
-</li>
-<li class=""><code>collection</code> objects (API8)<!-- -->
-<ul>
-<li class="">Return <code>art</code> beside <code>has_art</code></li>
-</ul>
-</li>
-<li class="">Existing objects return more of their own properties (API6 and API8)<!-- -->
+<li class="">
+<p>Existing objects return more of their own properties (API6 and API8)</p>
 <ul>
 <li class=""><code>playlist</code>: <code>creation_date</code></li>
 <li class=""><code>song</code>: <code>addition_time</code>, <code>update_time</code>, <code>skipcount</code></li>
@@ -94,14 +55,16 @@
 <li class=""><code>podcast</code>: <code>episodecount</code>, <code>playcount</code>, <code>skipcount</code></li>
 </ul>
 </li>
-<li class="">Existing objects return more of their own properties (API8)<!-- -->
+<li class="">
+<p>Existing objects return more of their own properties (API8)</p>
 <ul>
 <li class=""><code>album</code>: <code>last_played</code></li>
 <li class=""><code>album_disk</code>: <code>addition_time</code>, <code>playcount</code>, <code>skipcount</code>, <code>original_year</code>, <code>release_status</code>, <code>barcode</code>, <code>catalog_number</code>, <code>version</code></li>
 <li class=""><code>collection</code>, <code>playlist_folder</code>: <code>creation_date</code>, <code>last_update</code></li>
 </ul>
 </li>
-<li class="">Browse sorts (API6 and API8)<!-- -->
+<li class="">
+<p>Browse sorts (API6 and API8)</p>
 <ul>
 <li class=""><code>playlist</code>: <code>creation_date</code> (alias of <code>date</code>)</li>
 <li class=""><code>album</code>, <code>artist</code>: <code>total_skip</code></li>
@@ -109,7 +72,8 @@
 <li class=""><code>artist</code>: <code>last_update</code></li>
 </ul>
 </li>
-<li class="">Browse sorts (API8)<!-- -->
+<li class="">
+<p>Browse sorts (API8)</p>
 <ul>
 <li class=""><code>album_disk</code>: <code>total_skip</code></li>
 <li class=""><code>collection</code>: <code>creation_date</code> (alias of <code>date</code>)</li>
@@ -118,7 +82,6 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="changed-860000">Changed (860000)<a href="#changed-860000" class="hash-link" aria-label="Direct link to Changed (860000)" title="Direct link to Changed (860000)" translate="no">​</a></h3>
 <ul>
-<li class=""><code>playlist_remove_song</code>, <code>podcast_update</code> and <code>catalog_create</code> keep working and are removed in API9</li>
 <li class=""><code>collection</code>, <code>collection_create</code>, <code>collection_edit</code>, <code>playlist_folder</code>, <code>playlist_folder_create</code>, <code>playlist_folder_edit</code> (API8)<!-- -->
 <ul>
 <li class="">A single item is now one object, as for the other types, not a one-element list under <code>collection</code> or <code>playlist_folder</code></li>
@@ -131,7 +94,7 @@
 <li class="">An empty list answers with <code>total_count</code> 0 and <code>md5</code>, as JSON does</li>
 </ul>
 </li>
-<li class=""><code>bookmarks</code> (API6 and API8)<!-- -->
+<li class=""><code>bookmarks</code> (API8)<!-- -->
 <ul>
 <li class="">Accepts <code>limit</code> and <code>offset</code></li>
 </ul>
@@ -144,308 +107,6 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed-860000">Fixed (860000)<a href="#fixed-860000" class="hash-link" aria-label="Direct link to Fixed (860000)" title="Direct link to Fixed (860000)" translate="no">​</a></h3>
 <ul>
-<li class=""><code>bookmark</code> (API8), <code>share</code> (API8), <code>get_art</code> (API8)<!-- -->
-<ul>
-<li class="">A missing or foreign bookmark, a share you may not see and missing art answer 404 with an error body</li>
-</ul>
-</li>
-<li class="">REST<!-- -->
-<ul>
-<li class="">A value in the path wins over the same name in the query string, such as <code>albums/{id}?filter=other</code></li>
-</ul>
-</li>
-<li class=""><code>user</code>, <code>followers</code>, <code>following</code>, <code>user_edit</code>, <code>user_delete</code>, <code>toggle_follow</code> (API8)<!-- -->
-<ul>
-<li class=""><code>filter</code> is an id when numeric; <code>username</code> is always a name, so an account named <code>22</code> can be reached</li>
-<li class=""><code>filter</code> is read before <code>username</code>, so <code>DELETE users/{id}?username=other</code> no longer targets <code>other</code></li>
-</ul>
-</li>
-<li class="">Errors (API8)<!-- -->
-<ul>
-<li class="">A missing object is 4704 in <code>get_lyrics</code>, <code>get_external_metadata</code>, <code>user_edit</code> and <code>user_delete</code>, not 4710</li>
-<li class="">A refused right is 4742, not 4703 or 4710, in <code>user_edit</code>, <code>user_delete</code>, <code>collection_delete</code>, <code>upload</code> and <code>download</code></li>
-<li class="">A missing parameter is reported by its name as <code>errorType</code>, not <code>system</code></li>
-<li class="">An error a method writes sets its HTTP status, as an exception does; API6 and older still answer 200</li>
-</ul>
-</li>
-<li class=""><code>quickconnect_initiate</code> (API8)<!-- -->
-<ul>
-<li class=""><code>app_version</code> carries the app version; <code>version</code> selects the API version and is no longer read as the app version</li>
-</ul>
-</li>
-<li class=""><code>playlist_create</code> (API6 and API8), <code>smartlist_create</code> and <code>collection_create</code> (API8)<!-- -->
-<ul>
-<li class="">A guest cannot create a list, as in the web interface</li>
-</ul>
-</li>
-<li class=""><code>cond=flagged_by</code>, <code>rated_by</code> and <code>played_by</code> (ALL)<!-- -->
-<ul>
-<li class="">Another user&#x27;s activity is only listed to an admin or when that user allows <code>allow_personal_info_recent</code></li>
-</ul>
-</li>
-<li class=""><code>users</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">Only an admin can list by <code>access</code> or <code>disabled</code></li>
-</ul>
-</li>
-<li class="">REST<!-- -->
-<ul>
-<li class=""><code>PATCH</code> and <code>DELETE</code> on <code>preferences/{name}</code> edit and delete the preference instead of failing</li>
-<li class=""><code>quickconnect/initiate</code> and <code>quickconnect/status</code> reach their methods</li>
-<li class=""><code>GET songs/{id}/bookmark</code> (and videos and podcast episodes) returns the bookmark of that media</li>
-<li class=""><code>playlists/{id}/add</code> and <code>/remove</code> no longer read the item <code>id</code> as a playlist</li>
-<li class=""><code>folders/search</code> searches folders</li>
-</ul>
-</li>
-<li class=""><code>goodbye</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">With header auth it ends the session the token names, not only its hashed copy</li>
-</ul>
-</li>
-<li class=""><code>democratic</code> (API5, API6 and API8)<!-- -->
-<ul>
-<li class="">The song can be sent as <code>filter</code>, as the REST path <code>democratic/{object_id}</code> does</li>
-</ul>
-</li>
-<li class=""><code>genre_songs</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">Disabled songs are left out</li>
-</ul>
-</li>
-<li class=""><code>albums</code> (API6 and API8)<!-- -->
-<ul>
-<li class=""><code>include</code> accepts a comma separated list, as <code>artists</code> does</li>
-</ul>
-</li>
-<li class=""><code>list</code> (API8)<!-- -->
-<ul>
-<li class=""><code>type=album_disk</code> returns the album disks instead of nothing</li>
-</ul>
-</li>
-<li class=""><code>playlist_edit</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">An <code>owner</code> that is not an account is refused instead of being ignored</li>
-</ul>
-</li>
-<li class=""><code>smartlist_songs</code> (API6 and API8)<!-- -->
-<ul>
-<li class=""><code>random=1</code> keeps the smartlist&#x27;s own limit</li>
-</ul>
-</li>
-<li class=""><code>playlists</code> (API4, API6 and API8), <code>smartlists</code> (API6 and API8), <code>collections</code> (API8)<!-- -->
-<ul>
-<li class=""><code>sort=name,DESC</code> sorts descending instead of being ignored</li>
-</ul>
-</li>
-<li class=""><code>smartlist</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">A bare number names the smartlist, not the playlist with that id</li>
-</ul>
-</li>
-<li class=""><code>folders</code> (API8)<!-- -->
-<ul>
-<li class=""><code>exact=0</code> finds a partial name</li>
-</ul>
-</li>
-<li class=""><code>ping</code> (API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A ping without <code>version</code> leaves the session&#x27;s API version alone</li>
-</ul>
-</li>
-<li class=""><code>now_playing</code> (API6 and API8)<!-- -->
-<ul>
-<li class=""><code>offset</code> and <code>limit</code> apply, and entries past their expiry are left out</li>
-</ul>
-</li>
-<li class=""><code>stats</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class=""><code>filter=flagged</code> lists the flags of the user asked about, not everyone&#x27;s</li>
-</ul>
-</li>
-<li class=""><code>last_shouts</code> (ALL)<!-- -->
-<ul>
-<li class="">Pinned shouts follow the user filter</li>
-</ul>
-</li>
-<li class=""><code>last_shouts</code> (API6 and API8)<!-- -->
-<ul>
-<li class=""><code>filter</code> is optional, as documented</li>
-</ul>
-</li>
-<li class=""><code>playlist_generate</code> (API5, API6 and API8)<!-- -->
-<ul>
-<li class="">An unknown <code>album</code> or <code>artist</code> returns nothing instead of the whole library</li>
-<li class=""><code>album</code> and <code>artist</code> match by id, so albums sharing a name are not merged</li>
-<li class=""><code>offset</code> is applied before <code>limit</code></li>
-</ul>
-</li>
-<li class=""><code>playlist_songs</code>, <code>smartlist_songs</code> (API8)<!-- -->
-<ul>
-<li class=""><code>playlisttrack</code> continues across pages instead of restarting at 1</li>
-</ul>
-</li>
-<li class=""><code>collection_items</code> (API8)<!-- -->
-<ul>
-<li class="">JSON no longer applies <code>offset</code> twice, so a later page is not empty</li>
-</ul>
-</li>
-<li class=""><code>handshake</code>, <code>ping</code> (ALL)<!-- -->
-<ul>
-<li class="">Counts for a user the garbage collection has not reached are the server counts, not 0</li>
-</ul>
-</li>
-<li class=""><code>timeline</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">An unknown or private user gets an empty timeline instead of an empty body</li>
-</ul>
-</li>
-<li class=""><code>handshake</code> (ALL)<!-- -->
-<ul>
-<li class="">A <code>version</code> that is not a number in JSON gets an error instead of an empty body</li>
-</ul>
-</li>
-<li class=""><code>playlist_edit</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A <code>type</code> other than private or public is refused instead of a server error</li>
-</ul>
-</li>
-<li class=""><code>playlist_remove</code>, <code>playlist_remove_song</code> (API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A request naming no item, track or clear is refused instead of an empty body</li>
-</ul>
-</li>
-<li class=""><code>rate</code>, <code>flag</code>, <code>get_bookmark</code>, <code>playlist_add</code>, <code>search_group</code>, <code>stats</code> and other methods taking <code>type</code> (ALL)<!-- -->
-<ul>
-<li class="">A type in another case such as <code>Song</code> works instead of saving nothing or answering empty</li>
-</ul>
-</li>
-<li class=""><code>get_art</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">A smartlist, an empty playlist or an unknown id answers 404 instead of a server error</li>
-</ul>
-</li>
-<li class=""><code>live_stream_create</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">An invalid <code>site_url</code> is refused instead of a server error</li>
-</ul>
-</li>
-<li class=""><code>list</code>, <code>browse</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">A sort by <code>rating</code> or <code>user_flag</code> no longer gives a server error</li>
-</ul>
-</li>
-<li class=""><code>playlist_edit</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A song in <code>items</code> that does not exist is refused before any track is replaced</li>
-</ul>
-</li>
-<li class=""><code>collection_edit</code>, <code>play_queue_save</code>, <code>playlist_folder_add</code> (API8)<!-- -->
-<ul>
-<li class="">An object that does not exist is refused instead of stored, and a saved queue is kept</li>
-</ul>
-</li>
-<li class=""><code>flag</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A <code>flag</code> that is not a boolean is refused, and <code>flag=false</code> removes the flag in API4</li>
-</ul>
-</li>
-<li class=""><code>playlist_create</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">An unknown <code>type</code> or an empty <code>name</code> is refused instead of creating a public or nameless playlist</li>
-</ul>
-</li>
-<li class=""><code>share_edit</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class=""><code>stream=true</code> and <code>download=true</code> are read as true, and the description is stored as typed</li>
-</ul>
-</li>
-<li class=""><code>live_stream_edit</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">The name is stored as typed instead of as html entities</li>
-</ul>
-</li>
-<li class=""><code>preference_edit</code> (API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A value that does not fit the preference type is refused</li>
-</ul>
-</li>
-<li class=""><code>bookmark_create</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">Returns the bookmark it created, not the newest one that matches</li>
-</ul>
-</li>
-<li class=""><code>bookmark_edit</code> (ALL)<!-- -->
-<ul>
-<li class="">Without <code>client</code> the stored client is kept instead of emptied</li>
-</ul>
-</li>
-<li class=""><code>playlist_delete</code>, <code>smartlist_delete</code>, <code>playlist_add</code>, <code>playlist_remove</code>, <code>playlist_add_song</code>, <code>playlist_remove_song</code> (ALL)<!-- -->
-<ul>
-<li class="">A playlist that does not exist is reported as not found instead of a success for an admin</li>
-</ul>
-</li>
-<li class=""><code>user_edit</code> (API6 and API8)<!-- -->
-<ul>
-<li class=""><code>disable=0</code> re-enables the edited account, not the caller&#x27;s</li>
-<li class="">An invalid <code>email</code> or <code>website</code> is refused instead of reported as updated</li>
-<li class="">An empty <code>fullname</code>, <code>email</code>, <code>website</code>, <code>state</code> or <code>city</code> clears the field</li>
-</ul>
-</li>
-<li class=""><code>search_group</code> (API6 and API8), <code>random</code> (API8)<!-- -->
-<ul>
-<li class="">Labels, and any other type whose feature is disabled, are left out or refused instead of returned</li>
-</ul>
-</li>
-<li class=""><code>handshake</code> (ALL)<!-- -->
-<ul>
-<li class="">A password login with a stale timestamp is refused the same way for an unknown and an existing account</li>
-</ul>
-</li>
-<li class=""><code>playlists</code>, <code>index</code>, <code>list</code> (ALL)<!-- -->
-<ul>
-<li class=""><code>cond=playlist_open,&lt;id&gt;</code> cannot list the playlists another user can see</li>
-</ul>
-</li>
-<li class=""><code>user_playlists</code> (ALL)<!-- -->
-<ul>
-<li class=""><code>cond=playlist_user,&lt;id&gt;</code> cannot list the playlists of another user, and the total and md5 only count your own</li>
-</ul>
-</li>
-<li class=""><code>rate</code>, <code>flag</code> (API3, API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A private playlist or smartlist you cannot see answers like an id that does not exist</li>
-</ul>
-</li>
-<li class=""><code>collection_add</code> (API8)<!-- -->
-<ul>
-<li class="">A private playlist you cannot see answers like an id that does not exist</li>
-</ul>
-</li>
-<li class=""><code>shares</code>, <code>index</code> and <code>list</code> with <code>type=share</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">Anyone below manager only lists their own shares, with the total and the pages matching</li>
-</ul>
-</li>
-<li class=""><code>album_disk</code>, <code>album_disk_songs</code> (API8)<!-- -->
-<ul>
-<li class="">A disk of an album hidden from you, or in a catalog you cannot access, answers like an id that does not exist</li>
-</ul>
-</li>
-<li class=""><code>album_disks</code>, <code>album_disk</code> with <code>include=songs</code> (API8)<!-- -->
-<ul>
-<li class="">Disabled songs are left out</li>
-</ul>
-</li>
-<li class=""><code>song_tags</code> (API6 and API8)<!-- -->
-<ul>
-<li class="">A disabled song, or one in a catalog you cannot access, answers like an id that does not exist</li>
-</ul>
-</li>
-<li class=""><code>url_to_song</code> (API3, API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">A disabled song, or one in a catalog you cannot access, is left out of the answer</li>
-</ul>
-</li>
 <li class=""><code>download</code> (API4, API5, API6 and API8)<!-- -->
 <ul>
 <li class="">The url identifies its user, so a manager can download a disabled song</li>
@@ -474,11 +135,6 @@
 <li class=""><code>stats</code> (API4, API5, API6 and API8)<!-- -->
 <ul>
 <li class=""><code>type=artist</code> with <code>filter=random</code> is faster</li>
-</ul>
-</li>
-<li class=""><code>toggle_follow</code> (API4, API5, API6 and API8)<!-- -->
-<ul>
-<li class="">The success message gives the id of the user followed or unfollowed, not your own</li>
 </ul>
 </li>
 </ul>
@@ -2713,7 +2369,7 @@ API3</li>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-520">API 5.2.0<a href="#api-520" class="hash-link" aria-label="Direct link to API 5.2.0" title="Direct link to API 5.2.0" translate="no">​</a></h2>
 <p>Check out the docs for multi API support at ampache.org (<code>https://ampache.org/api</code>)</p>
 <p><strong>note</strong> JSON didn&#x27;t exist for API3 so all json requests from API3 calls will revert to API5</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="added-520000">Added (520000)<a href="#added-520000" class="hash-link" aria-label="Direct link to Added (520000)" title="Direct link to Added (520000)" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="added-520000">Added (520000)<a href="#added-520000" class="hash-link" aria-label="Direct link to Added (520000)" title="Direct link to Added (520000)" translate="no">  ​</a></h3>
 <ul>
 <li class="">Support for API3, API4 and API5 responses including PHP8 support (keeps original tag calls)</li>
 <li class="">API5<!-- -->
