@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Ampache API | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Ampache API | Ampache"><meta data-rh="true" name="description" content="API documentation"><meta data-rh="true" property="og:description" content="API documentation"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/"><link data-rh="true" rel="alternate" href="https://ampache.org/api/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.07341ecb.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1001b3e2.js" defer="defer"></script>
 <script src="/assets/js/main.14bfa1d8.js" defer="defer"></script>
 </head>
 <body>
@@ -16,10 +16,9 @@
 simple XML (and JSON!) documents. This was originally created for use by <a href="http://amarok.kde.org/" target="_blank" rel="noopener noreferrer" class="">Amarok</a>,
 but there is no reason it couldn&#x27;t be used to create other front-ends to the Ampache data.</p>
 <p>Access to the API is controlled by the Internal <a href="https://ampache.org/docs/configuration/acl" target="_blank" rel="noopener noreferrer" class="">Access Control Lists</a>.
-Currently all requests are limited to a maximum of 5000 results for performance reasons. To get additional results
-pass offset as an additional parameter.</p>
+List requests return 5000 results by default. To page through more, or to ask for fewer, pass <code>offset</code> and <code>limit</code>, or pass <code>limit=none</code> to return everything.</p>
 <p>If you have any questions or requests for this API please submit a <a href="https://github.com/ampache/ampache/issues/new?assignees=&amp;labels=&amp;template=feature_request.md&amp;title=%5BFeature+Request%5D" target="_blank" rel="noopener noreferrer" class="">Feature Request</a>.
-All dates in the API calls should be passed as <a href="http://en.wikipedia.org/wiki/ISO_8601" target="_blank" rel="noopener noreferrer" class="">ISO 8601</a> dates.</p>
+Date filters such as <code>add</code> and <code>update</code> are passed as <a href="http://en.wikipedia.org/wiki/ISO_8601" target="_blank" rel="noopener noreferrer" class="">ISO 8601</a> dates. Timestamps such as the handshake <code>timestamp</code> and the <code>record_play</code> <code>date</code> are UNIX time.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="news">News<a href="#news" class="hash-link" aria-label="Direct link to News" title="Direct link to News" translate="no">​</a></h2>
 <p>Ampache8 ships a new API (API8) based on API6. Changes are kept to a minimum so API8 can be used as a drop in replacement for API6.</p>
 <p>Ampache8 introduces a fully compatible <a class="" href="/rest">RESTful</a> API implementation supporting all formats and versions.</p>

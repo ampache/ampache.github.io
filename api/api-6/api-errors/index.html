@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Errors | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/api-6/api-errors"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Errors | Ampache"><meta data-rh="true" name="description" content="API documentation"><meta data-rh="true" property="og:description" content="API documentation"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/api-6/api-errors"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-6/api-errors" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-6/api-errors" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"},{"@type":"ListItem","position":2,"name":"API6","item":"https://ampache.org/api/api-6/"},{"@type":"ListItem","position":3,"name":"Errors","item":"https://ampache.org/api/api-6/api-errors"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.07341ecb.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1001b3e2.js" defer="defer"></script>
 <script src="/assets/js/main.14bfa1d8.js" defer="defer"></script>
 </head>
 <body>
@@ -31,7 +31,8 @@
 <li class="">Use errorType &#x27;system&#x27; for things users can&#x27;t change / server config</li>
 <li class="">Use errorType &#x27;account&#x27; for user issues (password, perms, auth, etc)</li>
 <li class="">All other errorTypes should return the parameter name that caused the error. (type, filter, email, etc)</li>
-<li class="">errorMessage must be a translated string to allow devs to show things for the user in their language.</li>
+<li class="">errorMessage is a US English string (Ampache 6.4.0+). Do not parse it; use the code, action and type.</li>
+<li class="">API6 answers with HTTP 200 and puts the error in the body. Check for the <code>error</code> object, not the HTTP status. The exceptions are <code>get_art</code> with a missing parameter (HTTP 400) and <code>stream</code> and <code>download</code> (HTTP 400 for a missing parameter, 404 for a missing object).</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="error-codes">Error Codes<a href="#error-codes" class="hash-link" aria-label="Direct link to Error Codes" title="Direct link to Error Codes" translate="no">​</a></h2>
 <p>All error codes are accompanied by a string value for the error and derived from the <a href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html" target="_blank" rel="noopener noreferrer" class="">HTTP/1.1 Status Codes</a></p>
@@ -45,6 +46,11 @@
 <li class=""><strong>4701</strong> Received Invalid Handshake<!-- -->
 <ul>
 <li class="">This is a temporary error, this means no valid session was passed or the handshake failed</li>
+</ul>
+</li>
+<li class=""><strong>4702</strong> Generic Error<!-- -->
+<ul>
+<li class="">Something failed on the server while handling the request. Check the server debug log</li>
 </ul>
 </li>
 <li class=""><strong>4703</strong> Access Denied<!-- -->

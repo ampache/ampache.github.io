@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">API Changelog | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/api-changelog"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="API Changelog | Ampache"><meta data-rh="true" name="description" content="API Changelog"><meta data-rh="true" property="og:description" content="API Changelog"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/api-changelog"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-changelog" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-changelog" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"},{"@type":"ListItem","position":2,"name":"API Changelog","item":"https://ampache.org/api/api-changelog"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.07341ecb.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1001b3e2.js" defer="defer"></script>
 <script src="/assets/js/main.14bfa1d8.js" defer="defer"></script>
 </head>
 <body>
@@ -59,6 +59,13 @@
 <ul>
 <li class="">Save song search rules as a smartlist, or change one; an invalid rule or a name you already use is refused and nothing is saved</li>
 <li class="">REST: <code>PUT /smartlists</code> and <code>PATCH /smartlists/{smartlist_id}</code></li>
+</ul>
+</li>
+<li class=""><code>upload_art</code> (API8)<!-- -->
+<ul>
+<li class="">Replace the art of an object with an image you send, as a multipart <code>upl</code> field or the raw request body</li>
+<li class="">Content managers may change any object, other users the ones they own</li>
+<li class="">REST: <code>POST /{type}/{id}/art</code> for albums, album disks, artists, playlists, podcasts, smartlists and songs</li>
 </ul>
 </li>
 <li class=""><code>podcast_episode_update</code> (API8)<!-- -->
@@ -144,6 +151,64 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixed-860000">Fixed (860000)<a href="#fixed-860000" class="hash-link" aria-label="Direct link to Fixed (860000)" title="Direct link to Fixed (860000)" translate="no">​</a></h3>
 <ul>
+<li class=""><code>podcast_episodes</code> (API4)<!-- -->
+<ul>
+<li class=""><code>sort</code> and <code>cond</code> are applied again</li>
+</ul>
+</li>
+<li class=""><code>catalogs</code> (API6, API8)<!-- -->
+<ul>
+<li class=""><code>sort</code> is applied, as the docs already said</li>
+</ul>
+</li>
+<li class=""><code>ping</code>, <code>handshake</code> (API5, API6)<!-- -->
+<ul>
+<li class=""><code>version</code> and <code>api</code> report the version of the API requested</li>
+</ul>
+</li>
+<li class=""><code>stream</code> (API4, API5, API6)<!-- -->
+<ul>
+<li class="">The redirect carries the user session, as <code>download</code> does</li>
+</ul>
+</li>
+<li class=""><code>stream</code>, <code>download</code>, <code>get_art</code> (API5, API6)<!-- -->
+<ul>
+<li class="">A missing parameter answers HTTP 400</li>
+<li class="">A missing object answers HTTP 404 in <code>stream</code> and <code>download</code></li>
+</ul>
+</li>
+<li class="">Errors (API3, API4)<!-- -->
+<ul>
+<li class="">A missing object is 404, a missing parameter 401 (API4) or 400 (API3), a disabled feature 400</li>
+<li class="">A missing playlist is 401 in the playlist add, remove and delete methods</li>
+</ul>
+</li>
+<li class="">Errors (API5, API6)<!-- -->
+<ul>
+<li class="">An empty required parameter answers 4710</li>
+<li class="">A missing playlist is 4742 in the playlist add, remove and delete methods</li>
+<li class=""><code>index</code>, <code>list</code> and <code>get_indexes</code> answer 4710 for a disabled <code>label</code> type</li>
+<li class=""><code>last_shouts</code> answers 4710 without a username</li>
+<li class=""><code>podcast_delete</code> and <code>podcast_episodes</code> answer their earlier codes</li>
+<li class=""><code>flag</code> and <code>localplay</code> check their parameters in the earlier order</li>
+</ul>
+</li>
+<li class=""><code>advanced_search</code>, <code>search</code>, <code>search_rules</code>, <code>share_create</code>, <code>catalog_action</code> (API5, API6)<!-- -->
+<ul>
+<li class="">The <code>folder</code> and <code>album_disk</code> types and the <code>scan_catalog_folders</code> task are refused</li>
+</ul>
+</li>
+<li class=""><code>toggle_follow</code>, <code>user_edit</code>, <code>user_delete</code> (API6)<!-- -->
+<ul>
+<li class=""><code>filter</code> is read before <code>username</code></li>
+</ul>
+</li>
+<li class=""><code>catalog_file</code> (API4, API5, API6, API8), <code>catalog_folder</code> (API6, API8)<!-- -->
+<ul>
+<li class=""><code>file</code> and <code>folder</code> must be inside the catalog&#x27;s path; any other path answers not found</li>
+<li class=""><code>verify</code>, <code>clean</code> and <code>remove</code> only change items of the catalog you name</li>
+</ul>
+</li>
 <li class=""><code>bookmark</code> (API8), <code>share</code> (API8), <code>get_art</code> (API8)<!-- -->
 <ul>
 <li class="">A missing or foreign bookmark, a share you may not see and missing art answer 404 with an error body</li>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Errors | Ampache</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ampache.org/api/api-errors"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Errors | Ampache"><meta data-rh="true" name="description" content="API documentation"><meta data-rh="true" property="og:description" content="API documentation"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://ampache.org/api/api-errors"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-errors" hreflang="en"><link data-rh="true" rel="alternate" href="https://ampache.org/api/api-errors" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"API","item":"https://ampache.org/api/"},{"@type":"ListItem","position":2,"name":"Errors","item":"https://ampache.org/api/api-errors"}]}</script><link rel="stylesheet" href="/assets/css/styles.1176bb9b.css">
-<script src="/assets/js/runtime~main.07341ecb.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1001b3e2.js" defer="defer"></script>
 <script src="/assets/js/main.14bfa1d8.js" defer="defer"></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="http-status-codes-and-api-versions">HTTP status codes and API versions<a href="#http-status-codes-and-api-versions" class="hash-link" aria-label="Direct link to HTTP status codes and API versions" title="Direct link to HTTP status codes and API versions" translate="no">​</a></h2>
 <p>How an error reaches the client depends on the API version:</p>
 <ul>
-<li class=""><strong>API 3, 4, 5 and 6</strong> always return HTTP <code>200</code>, carrying the failure only in the response body.</li>
+<li class=""><strong>API 3, 4, 5 and 6</strong> return HTTP <code>200</code>, carrying the failure only in the response body. The exceptions are <code>get_art</code> with a missing parameter (HTTP <code>400</code>) and, in API5 and API6, <code>stream</code> and <code>download</code> (HTTP <code>400</code> for a missing parameter, <code>404</code> for a missing object), because players read the status.</li>
 <li class=""><strong>API 8</strong> sets a real HTTP status code for the error (mapped from the error code, see the list below). An empty result is still HTTP <code>200</code> with an empty list. The body still carries the same <code>error</code> object.</li>
 </ul>
 <p>Only the <code>errorCode</code> value is portable across versions — do not rely on the HTTP status unless you are pinned to API8.</p>
